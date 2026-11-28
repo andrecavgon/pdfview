@@ -97,6 +97,26 @@ export function Header() {
     };
   }, []);
 
+  // browsers sem text-box-trim: centra o texto dos menus pela altura das maiúsculas
+  useEffect(() => {
+    if (typeof CSS !== "undefined" && CSS.supports && CSS.supports("text-box", "trim-both cap alphabetic")) return;
+    const ajustar = () => {
+      const ls = document.querySelectorAll<HTMLElement>("nav .top .lbl");
+      if (!ls.length || window.innerWidth < 761) return;
+      const cs = getComputedStyle(ls[0]);
+      const ctx = document.createElement("canvas").getContext("2d");
+      if (!ctx) return;
+      ctx.font = cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
+      const m = ctx.measureText("H");
+      if (m.fontBoundingBoxAscent == null) return;
+      const d = (m.fontBoundingBoxDescent - m.fontBoundingBoxAscent + m.actualBoundingBoxAscent) / 2;
+      ls.forEach((l) => { l.style.display = "block"; l.style.transform = "translateY(" + d.toFixed(2) + "px)"; });
+    };
+    document.fonts?.ready.then(ajustar);
+    window.addEventListener("resize", ajustar);
+    return () => window.removeEventListener("resize", ajustar);
+  }, []);
+
   // Escape e toque fora fecham o menu
   useEffect(() => {
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setAberto(false); setSubAberto(null); } };
