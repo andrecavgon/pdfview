@@ -439,6 +439,12 @@ footer a.foot-link,footer .foot-texts a{text-decoration:none}
 .sim-parceiros li[data-tipo="biblioteca"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8b2a2' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9l9-5 9 5 M5 9v9 M10 9v9 M14 9v9 M19 9v9 M3 20h18'/%3E%3C/svg%3E")}
 .sim-parceiros li[data-tipo="espaco"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8b2a2' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z M16 10h2a2.5 2.5 0 0 1 0 5h-2 M8 4v2 M12 4v2'/%3E%3C/svg%3E")}
 .sim-parceiros + .sim-form{margin-top:56px}
+/* Caixas de seleção: quadrado transparente e visto preto, maior, desenhado a caneta */
+.sim-form input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:22px;height:22px;margin:0;background:transparent;border:1.4px solid var(--ink);border-radius:3px;cursor:pointer;position:relative;overflow:visible}
+.sim-form input[type=checkbox]::after{content:"";position:absolute;left:-3px;top:-8px;width:30px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%231c1912' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 15.5c2.6 1.6 4.6 3.9 6.2 7.2C12.6 14.5 18.4 7.2 26 2.6'/%3E%3C/svg%3E") no-repeat center/contain;opacity:0;transform:scale(.4) rotate(-8deg);transform-origin:20% 80%;transition:opacity .15s ease,transform .22s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.sim-form input[type=checkbox]:checked::after{opacity:1;transform:scale(1) rotate(0)}
+.sim-form input[type=checkbox]:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sim-form label.sim-ck{gap:12px}
 /* Logótipo em texto: Herr Von Muellerhoff */
 .wordmark{display:block;word-spacing:-.09em;font-family:'Herr Von Muellerhoff',cursive;font-weight:400;line-height:1;color:#fffae8;white-space:nowrap;mix-blend-mode:difference;letter-spacing:3px;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal;width:auto;aspect-ratio:auto}
 .masthead .wordmark{font-size:47px;margin:0 26px;position:relative;top:7px;width:auto}
