@@ -25,7 +25,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);margin:0 -40px;padd
 .logo-btn:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .logo-btn svg{pointer-events:none}
 .logo{display:block;width:200px;aspect-ratio:2556/696;height:auto}
-nav{display:flex;align-items:stretch;margin:5px 0 0;height:21px;justify-content:center;gap:8px}
+nav{display:flex;align-items:stretch;margin:5px 0 0;height:21px;justify-content:center;gap:16px}
 nav .item{position:relative;display:flex}
 nav .ic,.nav-cap{display:none}
 nav .top{text-decoration:none;appearance:none;border:0;background:none;color:inherit;cursor:pointer;font-family:'Marcellus',serif;font-size:13.5px;font-weight:400;letter-spacing:2.1px;text-transform:uppercase;display:flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0 10.25px 0 11.25px;line-height:1}
