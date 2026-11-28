@@ -14,5 +14,5 @@ export const MENU: ItemMenu[] = [
   sec('Leituras', ['Na Imprensa', 'Sugestões', 'Leitores', 'Outras Rúbricas']),
   sec('Local', ['Espaços e Cultura', 'Livros e Escritores', 'Parcerias e Parceiros']),
   sec('Expats', ['Books', 'Reading', 'On Cascais']),
-  sec('Sobre nós', ['Corpo Editorial', 'Quem Somos', 'Contactos']),
+  sec('Sobre nós', ['Quem Somos', 'Contactos']),
 ];

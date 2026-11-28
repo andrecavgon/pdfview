@@ -424,16 +424,9 @@ export const SECOES:Record<string,Secao>={
   "t": "Sobre nós",
   "intro": "Quem somos e como falar connosco.",
   "subs": [
-   "corpo-editorial",
    "quem-somos",
    "contactos"
   ]
- },
- "sobre-nos-corpo-editorial": {
-  "t": "Corpo Editorial",
-  "pai": "sobre-nos",
-  "intro": "As pessoas que escrevem e escolhem o que lês aqui.",
-  "corpo": "<p>Texto de teste. A equipa do Na Linha é pequena e muito leitora. Os nomes abaixo são inventados e serão substituídos pelos reais.</p><h2>Direcção</h2><p><strong>Marta Vilar</strong> coordena o projecto e escreve sobre literatura portuguesa contemporânea. Diz que lê sempre dois livros ao mesmo tempo: um para a cabeça e outro para o coração.</p><h2>Redacção</h2><p><strong>Tomás Reis</strong> trata das notícias do mundo dos livros e das conversas com autores. <strong>Inês Camacho</strong> escolhe as sugestões e organiza as sessões de leitura. <strong>Ana Beirão</strong> cuida da secção em inglês e de quem chega de fora.</p>"
  },
  "sobre-nos-quem-somos": {
   "t": "Quem Somos",
