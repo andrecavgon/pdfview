@@ -416,6 +416,19 @@ nav{position:relative}
 .ml-dlg .sim-form{margin-top:18px}
 @media (max-width:760px){.sim-parceiros{grid-template-columns:1fr}.ml-dlg .ml-body{padding:24px 18px}}
 .redes a{color:inherit;text-decoration:none}
+/* Foco de luz: vem de cima e acende o menu onde está o rato */
+@media (min-width:761px){
+  nav .foco{position:absolute;left:0;top:calc(-1 * var(--ft,60px));width:0;height:calc(var(--ft,60px) + 100% + 6px);pointer-events:none!important;opacity:0;z-index:0;
+    clip-path:polygon(calc(50% - 12px) 0,calc(50% + 12px) 0,100% 100%,0 100%);
+    background:linear-gradient(to bottom,rgba(255,226,150,0) 0%,rgba(255,226,150,.22) 50%,rgba(255,214,120,.6) 100%);
+    transition:left .28s cubic-bezier(.3,.7,.2,1),width .28s cubic-bezier(.3,.7,.2,1),opacity .25s ease}
+  nav.foco-on .foco{opacity:1}
+  nav .item{z-index:1}
+  nav .item .top{transition:opacity .25s ease,background .2s ease,box-shadow .2s ease,color .2s ease}
+  nav.foco-on .item:not(.lit) .top{opacity:.6}
+  nav .item.lit .top{text-shadow:0 0 10px rgba(255,214,120,.9)}
+}
+@media (max-width:760px){nav .foco{display:none}}
 /* Logótipo em texto: Herr Von Muellerhoff */
 .wordmark{display:block;word-spacing:-.09em;font-family:'Herr Von Muellerhoff',cursive;font-weight:400;line-height:1;color:#fffae8;white-space:nowrap;mix-blend-mode:difference;letter-spacing:3px;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal;width:auto;aspect-ratio:auto}
 .masthead .wordmark{font-size:47px;margin:0 26px;position:relative;top:7px;width:auto}
@@ -984,6 +997,29 @@ const CATALOGO_URL = '';
   b.addEventListener('click',function(){ box.innerHTML=original; if(d.showModal) d.showModal(); else d.setAttribute('open',''); });
   x.addEventListener('click',function(){ d.close(); });
   d.addEventListener('click',function(e){ if(e.target===d) d.close(); });
+})();
+
+(function(){
+  var nav=document.querySelector('nav'), h=document.querySelector('header');
+  if(!nav||!h) return;
+  var mq=window.matchMedia('(min-width:761px)');
+  var f=document.createElement('span'); f.className='foco'; f.setAttribute('aria-hidden','true'); nav.insertBefore(f,nav.firstChild);
+  var itens=[].slice.call(nav.querySelectorAll('.item'));
+  function acender(it){
+    if(!mq.matches) return;
+    var n=nav.getBoundingClientRect(), r=it.getBoundingClientRect(), hh=h.getBoundingClientRect();
+    nav.style.setProperty('--ft',Math.max(0,n.top-hh.top)+'px');
+    f.style.left=(r.left-n.left-6)+'px'; f.style.width=(r.width+12)+'px';
+    itens.forEach(function(x){ x.classList.toggle('lit',x===it); });
+    nav.classList.add('foco-on');
+  }
+  function apagar(){ nav.classList.remove('foco-on'); itens.forEach(function(x){ x.classList.remove('lit'); }); }
+  itens.forEach(function(it){
+    it.addEventListener('mouseenter',function(){ acender(it); });
+    it.addEventListener('focusin',function(){ acender(it); });
+  });
+  nav.addEventListener('mouseleave',apagar);
+  nav.addEventListener('focusout',function(e){ if(!nav.contains(e.relatedTarget)) apagar(); });
 })();
 </script>
 </body>

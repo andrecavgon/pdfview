@@ -40,6 +40,7 @@ export function Header() {
     return () => document.removeEventListener("fullscreenchange", f);
   }, []);
   const ref = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const ult = useRef(0);
   const { top, sub } = activo(pathname);
   const home = pathname === "/";
@@ -97,6 +98,38 @@ export function Header() {
     };
   }, []);
 
+  // foco de luz: vem de cima e acende o menu onde está o rato
+  useEffect(() => {
+    const nav = navRef.current;
+    const h = ref.current;
+    if (!nav || !h) return;
+    const mq = window.matchMedia("(min-width: 761px)");
+    const foco = nav.querySelector<HTMLElement>(".foco");
+    const itens = Array.from(nav.querySelectorAll<HTMLElement>(".item"));
+    if (!foco) return;
+    const acender = (it: HTMLElement) => {
+      if (!mq.matches) return;
+      const n = nav.getBoundingClientRect();
+      const r = it.getBoundingClientRect();
+      const hh = h.getBoundingClientRect();
+      nav.style.setProperty("--ft", Math.max(0, n.top - hh.top) + "px");
+      foco.style.left = r.left - n.left - 6 + "px";
+      foco.style.width = r.width + 12 + "px";
+      itens.forEach((x) => x.classList.toggle("lit", x === it));
+      nav.classList.add("foco-on");
+    };
+    const apagar = () => { nav.classList.remove("foco-on"); itens.forEach((x) => x.classList.remove("lit")); };
+    const fns = itens.map((it) => { const f = () => acender(it); it.addEventListener("mouseenter", f); it.addEventListener("focusin", f); return f; });
+    const fora = (e: FocusEvent) => { if (!nav.contains(e.relatedTarget as Node)) apagar(); };
+    nav.addEventListener("mouseleave", apagar);
+    nav.addEventListener("focusout", fora);
+    return () => {
+      itens.forEach((it, i) => { it.removeEventListener("mouseenter", fns[i]); it.removeEventListener("focusin", fns[i]); });
+      nav.removeEventListener("mouseleave", apagar);
+      nav.removeEventListener("focusout", fora);
+    };
+  }, []);
+
   // Escape e toque fora fecham o menu
   useEffect(() => {
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setAberto(false); setSubAberto(null); } };
@@ -131,7 +164,8 @@ export function Header() {
           </svg>
         </button>
       </div>
-      <nav id="menu" aria-label="Secções">
+      <nav id="menu" aria-label="Secções" ref={navRef}>
+        <span className="foco" aria-hidden="true" />
         {MENU.map((item, n) => (
           <div key={item.chave} className={"item" + (subAberto === n ? " open" : "")}>
             <Link
