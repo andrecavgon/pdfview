@@ -827,11 +827,11 @@ const CATALOGO_URL = '';
   function carregar(){
     if(carregado) return Promise.resolve();
     carregado=true;
-    if(!CATALOGO_URL){ livros=EXEMPLOS.slice(); nota.textContent='Livros de exemplo. Liga a folha do Google Sheets para mostrar o catálogo real.'; nota.hidden=false; return Promise.resolve(); }
+    if(!CATALOGO_URL){ livros=EXEMPLOS.slice(); return Promise.resolve(); }
     return fetch(CATALOGO_URL).then(function(r){ if(!r.ok) throw 0; return r.text() }).then(function(t){
       livros=parseCSV(t); nota.hidden=true;
     }).catch(function(){
-      livros=EXEMPLOS.slice(); nota.textContent='Não foi possível ler o catálogo. A mostrar livros de exemplo.'; nota.hidden=false;
+      livros=EXEMPLOS.slice();
     });
   }
 
