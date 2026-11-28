@@ -381,10 +381,12 @@ nav{position:relative}
 @media (min-width:761px){
   body.hdr-fixed .page{padding-top:var(--hdr)}
   header.compacto{position:fixed;top:0;left:50%;width:min(100vw,1280px);transform:translateX(-50%);margin:0;padding:17px 40px 17px;box-sizing:border-box}
-  header.compacto .masthead{z-index:3;position:absolute;left:40px;top:17px;height:21px;margin:0;padding:0;width:auto;display:flex;align-items:center}
+  header.compacto .masthead{position:absolute;left:40px;top:17px;height:21px;margin:0;padding:0;width:auto;display:flex;align-items:center}
   header.compacto .masthead .rule{display:none!important}
   header.compacto .masthead .wordmark{font-size:29px;margin:0;top:5px!important;letter-spacing:3px}
   header.compacto nav{margin-top:0}
+  header.compacto nav{pointer-events:none}
+  header.compacto nav > *{pointer-events:auto}
 }
 /* Logótipo em texto: Herr Von Muellerhoff */
 .wordmark{display:block;word-spacing:-.09em;font-family:'Herr Von Muellerhoff',cursive;font-weight:400;line-height:1;color:#fffae8;white-space:nowrap;mix-blend-mode:difference;letter-spacing:3px;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal;width:auto;aspect-ratio:auto}
