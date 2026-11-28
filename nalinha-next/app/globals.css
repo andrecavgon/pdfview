@@ -198,7 +198,7 @@ footer .rules i+i{margin-top:5px}
 .cat-nota{font-family:var(--sans);font-size:12px;letter-spacing:.04em;color:#6a5f3f;background:rgba(14,68,82,.08);padding:6px 10px;border-radius:4px}
 .cat-tools{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
 .cat-search{flex:1 1 280px}
-.cat-search input,.cat-sort select{width:100%;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.cat-search input,.cat-sort select{width:100%;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px 14px;box-shadow:0 3px 8px rgba(40,24,12,.14)}
 .cat-sort{flex:0 0 190px}
 .cat-search input:focus-visible,.cat-sort select:focus-visible{outline:2px solid var(--rust);outline-offset:1px}
 .cat-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
