@@ -173,7 +173,7 @@ footer .rules i+i{margin-top:5px}
 .art-img{height:360px;background:linear-gradient(180deg,rgba(20,12,6,.08),rgba(20,12,6,.35)),url(/img/hero-livrarias.jpg);background-size:cover;background-position:center}
 .art-fig figcaption{font-family:var(--sans);font-size:12px;color:#6a5f3f;margin-top:8px}
 .art-corpo{margin-top:20px}
-.art-corpo p{font-family:var(--serif);font-size:17.5px;line-height:1.45;margin-top:14px}
+.art-corpo p{font-family:var(--serif);font-size:18.5px;line-height:1.45;margin-top:14px}
 .art-corpo h2{font-family:var(--display);font-weight:600;font-size:24.5px;line-height:1.1;margin-top:34px}
 .art-corpo blockquote{font-family:var(--display);font-weight:500;font-size:22.5px;line-height:1.2;margin:28px 0;padding:4px 0 4px 22px;border-left:3px solid #5C4033;color:#2c2417}
 .art-corpo .art-nota{font-family:var(--sans);font-size:12px;color:#6a5f3f;border-top:1px solid var(--line);padding-top:16px;margin-top:34px}
@@ -185,7 +185,7 @@ footer .rules i+i{margin-top:5px}
   .artigo h1{font-size:25px}
   .art-sub{font-size:16px}
   .art-img{height:220px}
-  .art-corpo p{font-size:16.5px}
+  .art-corpo p{font-size:17.5px}
   .art-corpo h2{font-size:21.5px}
   .art-corpo blockquote{font-size:19.5px}
 }
