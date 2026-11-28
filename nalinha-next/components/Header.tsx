@@ -66,6 +66,37 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // computador: ao descer a página o logo passa para a esquerda dos menus; ao subir o cabeçalho volta ao original
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 761px)");
+    let tick = false;
+    const atualizar = () => {
+      tick = false;
+      const h = ref.current;
+      if (!h) return;
+      const y = Math.max(0, window.scrollY);
+      const on = h.classList.contains("compacto");
+      if (!mq.matches) { if (on) { h.classList.remove("compacto"); document.body.classList.remove("hdr-fixed"); } return; }
+      if (!on && y > 30) {
+        document.documentElement.style.setProperty("--hdr", h.offsetHeight + "px");
+        document.body.classList.add("hdr-fixed");
+        h.classList.add("compacto");
+      } else if (on && y <= 10) {
+        h.classList.remove("compacto");
+        document.body.classList.remove("hdr-fixed");
+      }
+    };
+    const onScroll = () => { if (!tick) { tick = true; requestAnimationFrame(atualizar); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", atualizar);
+    atualizar();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", atualizar);
+      document.body.classList.remove("hdr-fixed");
+    };
+  }, []);
+
   // Escape e toque fora fecham o menu
   useEffect(() => {
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setAberto(false); setSubAberto(null); } };

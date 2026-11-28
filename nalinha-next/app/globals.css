@@ -378,6 +378,15 @@ nav{position:relative}
 /* Frase do rodapé com o estilo dos submenus (Marcellus, 14.5px, espaçamento .05em) */
 .foot-brand > span{font-family:'Marcellus',serif;font-size:14.5px;font-weight:400;letter-spacing:.05em}
 @media (max-width:760px){.foot-brand > span{font-size:13.5px}}
+/* Computador: ao descer a página, o logo passa para a esquerda dos menus; ao subir, o cabeçalho volta ao original */
+@media (min-width:761px){
+  body.hdr-fixed .page{padding-top:var(--hdr)}
+  header.compacto{position:fixed;top:0;left:50%;width:min(100vw,1280px);transform:translateX(-50%);margin:0;padding:10px 40px 10px;box-sizing:border-box}
+  header.compacto .masthead{position:absolute;left:35px;top:10px;height:21px;margin:0;padding:0;width:auto;display:flex;align-items:center}
+  header.compacto .masthead .rule{display:none!important}
+  header.compacto .masthead .wordmark{font-size:30px;margin:0;top:5px!important;letter-spacing:1.5px}
+  header.compacto nav{margin-top:0}
+}
 /* Logótipo em texto: Herr Von Muellerhoff */
 .wordmark{display:block;word-spacing:-.09em;font-family:'Herr Von Muellerhoff',cursive;font-weight:400;line-height:1;color:#fffae8;white-space:nowrap;mix-blend-mode:difference;letter-spacing:3px;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal;width:auto;aspect-ratio:auto}
 .masthead .wordmark{font-size:47px;margin:0 26px;position:relative;top:7px;width:auto}
