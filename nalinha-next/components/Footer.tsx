@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Logo } from "./Logo";
 import { MailingList } from "./MailingList";
 
 export function Footer() {
@@ -7,7 +6,6 @@ export function Footer() {
     <footer>
       <div className="foot">
         <div className="foot-brand">
-          <strong aria-label="Na Linha"><Logo /></strong>
           <span>Livros, leitura e literatura em Cascais.</span>
         </div>
         <div className="foot-links" role="navigation" aria-label="Rodapé">
