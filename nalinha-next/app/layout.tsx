@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
+import { FormsSim } from "@/components/FormsSim";
 import { Header } from "@/components/Header";
 
 const SITE = process.env.SITE_URL || "https://example.com";
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Header />
           <main>{children}</main>
           <Footer />
+          <FormsSim />
         </div>
       </body>
     </html>

@@ -333,7 +333,9 @@ nav .top.active,nav .top.active:hover,nav .top.act-d{color:#fff}
 .foot-links{display:contents}
 .foot-texts{order:1;flex:0 0 100%;display:flex;justify-content:center;gap:10px 14px}
 .foot-links .foot-texts button{background:var(--bg);color:var(--ink);font-family:'Marcellus',serif;font-size:11.5px;font-weight:400;letter-spacing:1.8px;text-transform:uppercase;height:20px;padding:0 8px 0 10px;display:flex;align-items:center;border-radius:8px;box-shadow:0 3px 8px rgba(40,24,12,.35);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.foot-links .foot-texts a{background:var(--bg);color:var(--ink);font-family:'Marcellus',serif;font-size:11.5px;font-weight:400;letter-spacing:1.8px;text-transform:uppercase;height:20px;padding:0 8px 0 10px;display:flex;align-items:center;border-radius:8px;box-shadow:0 3px 8px rgba(40,24,12,.35);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 .foot-links .foot-texts button:hover{background:#5C4033;color:#fff}
+.foot-links .foot-texts a:hover{background:#5C4033;color:#fff}
 .foot-brand{order:2;align-self:center;position:relative;top:10px;align-items:flex-start;text-align:left;margin:0;flex:1 1 0;min-width:0}
 .foot-brand > span{position:relative;top:-8px}
 .redes{order:3;flex:0 0 auto;flex-direction:row-reverse}
@@ -348,6 +350,7 @@ nav .top.active,nav .top.active:hover,nav .top.act-d{color:#fff}
   .foot small{grid-column:1/-1;grid-row:2;order:0;margin-top:2px}
 }
 @media (max-width:760px){.foot-links .foot-texts button{font-size:10px;letter-spacing:1.2px;height:18px;padding:0 5.5px 0 7px}.foot-texts{gap:8px 6px}}
+@media (max-width:760px){.foot-links .foot-texts a{font-size:10px;letter-spacing:1.2px;height:18px;padding:0 5.5px 0 7px}.foot-texts{gap:8px 6px}}
 @media (max-width:760px){footer{margin-top:32px}}
 html,body{overflow-x:clip}
 /* Sombreado na parte inferior do cabeçalho */
@@ -374,6 +377,7 @@ nav{position:relative}
 @supports (text-box: trim-both cap alphabetic){
   @media (min-width:761px){nav .top .lbl{display:block;text-box:trim-both cap alphabetic}}
   .foot-links .foot-texts button{display:block;text-box:trim-both cap alphabetic;line-height:1}
+  .foot-links .foot-texts a{display:block;text-box:trim-both cap alphabetic;line-height:1}
 }
 /* Frase do rodapé com o estilo dos submenus (Marcellus, 14.5px, espaçamento .05em) */
 .foot-brand > span{font-family:'Marcellus',serif;font-size:14.5px;font-weight:400;letter-spacing:.05em}
@@ -389,6 +393,32 @@ nav{position:relative}
   header.compacto nav{pointer-events:none}
   header.compacto nav > *{pointer-events:auto}
 }
+
+/* Campos simulados: formulários dos banners do rodapé */
+.sim-form{display:grid;gap:14px;max-width:560px;margin:30px 0 0}
+.sim-form h2{margin:0 0 4px}
+.sim-form label{display:grid;gap:6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6a5f3f}
+.sim-form input[type=text],.sim-form input[type=email],.sim-form select,.sim-form textarea{font-family:var(--serif);font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink);background:var(--paper);border:1px solid #d8ceb3;border-radius:6px;padding:10px 12px;width:100%;box-sizing:border-box}
+.sim-form input:focus-visible,.sim-form select:focus-visible,.sim-form textarea:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.sim-form fieldset{border:1px solid #d8ceb3;border-radius:6px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:6px 18px;margin:0}
+.sim-form legend{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6a5f3f;padding:0 6px}
+.sim-form label.sim-ck{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
+.sim-btn{justify-self:start;appearance:none;border:0;cursor:pointer;background:#5C4033;color:#fff;font-family:var(--serif);font-size:14px;letter-spacing:.14em;text-transform:uppercase;padding:12px 22px;border-radius:8px;box-shadow:0 3px 8px rgba(40,24,12,.3)}
+.sim-btn:hover{background:#4a3228}
+.sim-ok{background:var(--paper);border:1px solid #d8ceb3;border-radius:8px;padding:16px 18px;margin:30px 0 0;max-width:560px}
+.sim-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:22px 0}
+.sim-dl dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6a5f3f;padding-top:3px}
+.sim-dl dd{margin:0}
+.sim-parceiros{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sim-parceiros li{background:var(--paper);border:1px solid #e3dac1;border-radius:8px;padding:16px 18px}
+.sim-parceiros strong{display:block;font-size:19px;font-weight:400}
+.sim-parceiros span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6a5f3f;margin:2px 0 8px}
+.sim-parceiros p{margin:0;font-size:15px}
+.ml-dlg .ml-body{padding:30px 30px 26px;max-width:520px}
+.ml-dlg h3{font-family:var(--display);font-weight:400;font-size:29px;margin:0 0 6px}
+.ml-dlg .sim-form{margin-top:18px}
+@media (max-width:760px){.sim-parceiros{grid-template-columns:1fr}.ml-dlg .ml-body{padding:24px 18px}}
+footer a.foot-link,footer .foot-texts a{text-decoration:none}
 /* Logótipo em texto: Herr Von Muellerhoff */
 .wordmark{display:block;word-spacing:-.09em;font-family:'Herr Von Muellerhoff',cursive;font-weight:400;line-height:1;color:#fffae8;white-space:nowrap;mix-blend-mode:difference;letter-spacing:3px;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal;width:auto;aspect-ratio:auto}
 .masthead .wordmark{font-size:47px;margin:0 26px;position:relative;top:7px;width:auto}

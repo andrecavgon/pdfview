@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { Logo } from "./Logo";
+import { MailingList } from "./MailingList";
 
 export function Footer() {
   return (
@@ -10,9 +12,9 @@ export function Footer() {
         </div>
         <div className="foot-links" role="navigation" aria-label="Rodapé">
           <div className="foot-texts">
-            <button type="button">Contactos</button>
-            <button type="button">Parceiros</button>
-            <button type="button">Mailing List</button>
+            <Link href="/secao/sobre-nos-contactos/" className="foot-link">Contactos</Link>
+            <Link href="/secao/local-parcerias-e-parceiros/" className="foot-link">Parceiros</Link>
+            <MailingList />
           </div>
           <div className="redes" role="group" aria-label="Redes">
             <button type="button" aria-label="YouTube"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" fillRule="evenodd" d="M5.4 4.6h13.2A4.4 4.4 0 0 1 23 9v6a4.4 4.4 0 0 1-4.4 4.4H5.4A4.4 4.4 0 0 1 1 15V9a4.4 4.4 0 0 1 4.4-4.4z M9.8 8.8v6.4l5.6-3.2z" /></svg></button>
