@@ -370,6 +370,11 @@ nav{position:relative}
 .fs-btn:hover{background:rgba(14,68,82,.1);box-shadow:0 3px 8px rgba(40,24,12,.22)}
 .fs-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (min-width:761px){.fs-btn{display:flex}}
+/* Texto centrado em altura pela altura das maiúsculas (independente da métrica da fonte) */
+@supports (text-box: trim-both cap alphabetic){
+  @media (min-width:761px){nav .top .lbl{display:block;text-box:trim-both cap alphabetic}}
+  .foot-links .foot-texts button{display:block;text-box:trim-both cap alphabetic;line-height:1}
+}
 /* Logótipo em texto: Herr Von Muellerhoff */
 .wordmark{display:block;word-spacing:-.09em;font-family:'Herr Von Muellerhoff',cursive;font-weight:400;line-height:1;color:#fffae8;white-space:nowrap;mix-blend-mode:difference;letter-spacing:3px;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal;width:auto;aspect-ratio:auto}
 .masthead .wordmark{font-size:47px;margin:0 26px;position:relative;top:7px;width:auto}
