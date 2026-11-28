@@ -141,7 +141,9 @@ footer .rules i+i{margin-top:5px}
 .foot-links button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .redes{color:var(--ink);display:flex;align-items:center;justify-content:center;gap:12px}
 .redes button{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:50%}
+.redes a{display:flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border-radius:50%}
 .redes button:hover{transform:translateY(-1px)}
+.redes a:hover{transform:translateY(-1px)}
 .foot small{font-family:var(--sans);font-size:10px;letter-spacing:.07em;color:#756c58;margin-top:8px}
 @media (max-width:760px){.row5{grid-template-columns:1fr}}
 .thumbs figure{position:relative}
@@ -419,6 +421,7 @@ nav{position:relative}
 .ml-dlg .sim-form{margin-top:18px}
 @media (max-width:760px){.sim-parceiros{grid-template-columns:1fr}.ml-dlg .ml-body{padding:24px 18px}}
 footer a.foot-link,footer .foot-texts a{text-decoration:none}
+.redes a{color:inherit;text-decoration:none}
 /* Logótipo em texto: Herr Von Muellerhoff */
 .wordmark{display:block;word-spacing:-.09em;font-family:'Herr Von Muellerhoff',cursive;font-weight:400;line-height:1;color:#fffae8;white-space:nowrap;mix-blend-mode:difference;letter-spacing:3px;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal;width:auto;aspect-ratio:auto}
 .masthead .wordmark{font-size:47px;margin:0 26px;position:relative;top:7px;width:auto}
