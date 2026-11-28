@@ -439,14 +439,6 @@ nav{position:relative}
 .sim-form input[type=checkbox]:checked::after{opacity:1;transform:scale(1) rotate(0)}
 .sim-form input[type=checkbox]:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .sim-form label.sim-ck{gap:10px}
-/* Submenus abertos (computador): com a largura da zona de conteúdo, como a faixa de Livros */
-@media (min-width:761px){
-  nav .item{position:static}
-  nav .sub{left:0;right:0;transform:none;width:auto;min-width:0;max-width:none;text-align:center;padding:4px 0;border-radius:0 0 8px 8px}
-  nav .sub li{display:inline-block}
-  nav .sub button,nav .sub a{display:inline-block;width:auto;text-align:center;padding:13px 30px}
-  nav .sub button.active,nav .sub a.active{box-shadow:inset 0 -2px 0 var(--rust)}
-}
 /* Logótipo em texto: Herr Von Muellerhoff */
 .wordmark{display:block;word-spacing:-.09em;font-family:'Herr Von Muellerhoff',cursive;font-weight:400;line-height:1;color:#fffae8;white-space:nowrap;mix-blend-mode:difference;letter-spacing:3px;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal;width:auto;aspect-ratio:auto}
 .masthead .wordmark{font-size:47px;margin:0 26px;position:relative;top:7px;width:auto}
