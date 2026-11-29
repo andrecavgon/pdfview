@@ -9,7 +9,7 @@
 <meta name="description" content="Biblioteca de PDF por tópicos, com leitor em ecrã inteiro. Funciona offline.">
 <link rel="manifest" href="mynotes.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect x='10' y='10' width='492' height='492' rx='118' fill='%23181a16' stroke='%232b2f28' stroke-width='12'/><g transform='translate%28256 256%29 scale%2812.4%29 translate%28-12 -12.5%29' fill='none' stroke='%23a7aa9f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5Z'/><path d='M12 6v13.5'/></g></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><g transform='translate%28256 262%29 scale%281.6%29 translate%28-256 -262%29'><g fill='none' stroke='%238a8e83' stroke-width='40' stroke-linejoin='round' stroke-linecap='round'><path d='M120 372V150l136 92 136-92v222'/><path d='M256 242v130'/></g><circle cx='256' cy='150' r='27.200000000000003' fill='%23ff7a1f'/></g></svg>">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
@@ -197,7 +197,15 @@ header .brand{position:relative}
 .appmenu .amclose{color:#e5484d}
 .appmenu button:focus-visible{outline:2px solid var(--orange);border-radius:8px}
 #thBanner{position:relative}
-#thBanner .themes{padding-right:24px}
+/* botão branco no canto superior direito: banner dos tópicos numa só linha (ou completo) */
+#thBanner .themes{padding-right:30px}
+.thfold{all:unset;cursor:pointer;position:absolute;top:10px;right:10px;width:28px;height:28px;display:grid;place-items:center;border-radius:7px;color:#cfd0ca;-webkit-tap-highlight-color:transparent}
+.thfold svg{width:17px;height:17px}
+.thfold:focus-visible{outline:2px solid var(--orange)}
+#thBanner.one .themes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+#thBanner.one .themes::-webkit-scrollbar{display:none}
+#thBanner .themes{padding-right:0;margin-right:26px}
+#thHide,#thSpace,#thCat,#thPop{display:none!important}
 .thide{all:unset;cursor:pointer;position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:var(--muted);-webkit-tap-highlight-color:transparent}
 .thide:hover{background:var(--raise);color:var(--fg)}
 .thide:focus-visible{outline:2px solid var(--orange)}
@@ -217,11 +225,11 @@ header .brand{position:relative}
 #thBanner.thcol .thspace svg{width:20px;height:20px}
 #thBanner.thcol .thspace:focus-visible{outline:2px solid var(--orange)}
 #thBanner.thcol .thspace[aria-expanded=true]{color:var(--fg)}
-#spaceName{display:inline-block;transform:translateX(var(--shift,0px));transition:opacity .18s ease;cursor:pointer!important;-webkit-tap-highlight-color:transparent}
+#spaceName{display:inline-block;cursor:default}
 #spaceName:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 /* área invisível do nome do espaço: estende-se até ao campo New Topic (o texto não muda de tamanho nem de sítio) */
-header .brand #spaceHit{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
-header .brand #spaceHit::after{content:"";position:absolute;left:0;top:-10px;bottom:-10px;width:var(--hitw,100%)}
+header .brand #spaceHit{position:relative}
+
 #spaceName.sw{opacity:0}
 .thpop{position:absolute;left:0;top:calc(100% + 8px);z-index:8;max-width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:10px;padding:12px;background:var(--bg);border:0;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
 .thpop[hidden]{display:none}
@@ -229,7 +237,7 @@ header .brand #spaceHit::after{content:"";position:absolute;left:0;top:-10px;bot
 #thBanner .thpop{left:50%;transform:translateX(-50%);width:max-content;max-width:100%;justify-content:center}
 /* menu de espaços: alinhado à esquerda (do lado do ícone das camadas) */
 #thBanner .thpop[data-kind=space]{left:0;transform:none;justify-content:flex-start}
-.thpop .thp{all:unset;cursor:pointer;display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:9px;background:var(--panel);border:0;color:var(--muted);font:500 13px var(--f-display);white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}
+.thpop .thp{all:unset;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer;display:flex;align-items:center;gap:7px;padding:5px 13px;border-radius:8px;background:var(--panel);border:0;color:var(--muted);font:500 13px var(--f-display);white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent}
 .thpop .thp.t::before{content:"";width:2px;height:2px;border-radius:50%;background:var(--orange)}
 .thpop .thp[aria-current=true]{background:var(--olive-soft);color:var(--fg)}
 .thpop .thp:active{box-shadow:0 1px 3px rgba(0,0,0,.5);transform:translateY(1px)}
@@ -248,7 +256,10 @@ header .brand #spaceHit::after{content:"";position:absolute;left:0;top:-10px;bot
 .th.kbth{outline:2px solid var(--orange);outline-offset:1px;color:var(--fg)}
 .th{border:1px solid var(--line);flex:none;max-width:100%}.th b{margin-left:4px}
 .th[data-id]:not([data-id=all]){touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.th.dragging{opacity:.85;border-color:var(--orange);box-shadow:0 8px 20px rgba(0,0,0,.45);transform:scale(1.05);z-index:3;position:relative}
+.th.dragging,.thpop .thp.dragging{border-color:transparent;box-shadow:0 10px 22px rgba(0,0,0,.45);z-index:6;position:relative;transition:none!important;will-change:transform;cursor:grabbing}
+.th.dragging::after,.thpop .thp.dragging::after{content:"";position:absolute;inset:-1px;border:1.5px solid var(--olive-hi);border-radius:inherit;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) left/12px 100% no-repeat,linear-gradient(#000 0 0) right/12px 100% no-repeat;
+          mask:linear-gradient(#000 0 0) left/12px 100% no-repeat,linear-gradient(#000 0 0) right/12px 100% no-repeat}
 .themes.sorting .th:not(.dragging){transition:transform .12s}
 .newth{display:flex;gap:8px;margin:0}
 .newth input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--fg);font:500 14px var(--f-display);padding:10px 12px;outline:none}
@@ -427,6 +438,10 @@ form.bren input{--tk:var(--olive-hi);border-top:0;background-color:var(--panel);
 #lib .libgrid{flex:1;min-height:0}
 #lib .libgrid > section{flex:none}
 #lib .libgrid > section.shelf{flex:1;min-height:0;padding-top:10px}
+/* sem sombras em toda a app */
+*,*::before,*::after{box-shadow:none!important}
+/* lista grande de PDF: sem linha à volta (ficam só as linhas interiores), sem sombra */
+#lib .libgrid > section.shelf{border-color:transparent;box-shadow:none}
 #lib .shelf .shelf-head h2{color:var(--olive);position:relative;top:1px}
 #lib .shelf .shelf-head .sortb svg{transform:translateY(-.5px)}
 #lib .shelf .shelf-head .pinf,#lib .shelf .shelf-head .sortb,#lib .shelf .shelf-head .tmbb{color:var(--muted)}
@@ -451,6 +466,22 @@ form.bren input{--tk:var(--olive-hi);border-top:0;background-color:var(--panel);
 /* sem campo de página no leitor; páginas sem sombra para o fundo se fundir com o PDF */
 .rgo{display:none!important}
 #reader .pg{background:transparent;box-shadow:none}
+/* barra de leitura: aparece com um toque e desaparece sozinha */
+.rtools{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:4px;padding:5px 8px;border-radius:14px;background:rgba(24,26,22,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(0,0,0,.5);color:#e7e8e2;transform:translate(-50%,8px);opacity:0;transition:opacity .22s ease,transform .22s ease;pointer-events:none}
+.rtools.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.rtools[hidden]{display:none}
+.rtb{all:unset;cursor:pointer;min-width:40px;height:40px;display:grid;place-items:center;border-radius:10px;color:inherit;-webkit-tap-highlight-color:transparent}
+.rtb svg{width:20px;height:20px}
+.rtb:active{background:rgba(255,255,255,.08)}
+.rtb[aria-pressed=true]{color:#adbe7b}
+.rtb:focus-visible{outline:2px solid #ff7a1f}
+.rta{display:flex;align-items:center;justify-content:center;gap:1px;font:700 15px/1 "Sora",system-ui,sans-serif}
+.rta .a1{font-size:13px}.rta .a2{font-size:19px}.rta .pm{font-size:13px;opacity:.8}
+.rtz{min-width:44px;text-align:center;font:500 12px "IBM Plex Mono",ui-monospace,monospace;opacity:.85}
+.rtsep{width:1px;height:20px;background:rgba(255,255,255,.18);margin:0 4px}
+/* modo escuro do PDF: inverte as cores das páginas */
+#reader.rdark,#reader.rdark .pages{background:#121311!important}
+#reader.rdark .pg canvas{filter:invert(1) hue-rotate(180deg)}
 /* computador: botão de ecrã inteiro no cabeçalho em vez de "Instalar app" */
 .fsbtn{display:none}
 @media (min-width:760px){
@@ -529,11 +560,18 @@ header .fsbtn svg{width:16px;height:16px}
 header .brand .mark{height:32px}
 header .newtop .newth,header .newtop .newth input{height:32px}
 header .newtop .newth .btn{height:32px}
-.brand h1{font-size:13.5px;color:var(--muted)}
-header .brand{gap:9px}
+.brand h1{font-size:15px;color:var(--muted)}
+#spaceName .my{color:#cfd0ca}
+#spaceName .my .y{color:var(--olive)}
+#spaceName{letter-spacing:.1em}
+@media (max-width:759px){#spaceName{letter-spacing:.07em}}
+#spaceName .nt{color:#cfd0ca}
+header .brand{gap:4px}
 header .brand .mark{cursor:pointer;-webkit-tap-highlight-color:transparent}
 header .brand .mark svg{stroke:var(--muted)}
-header .brand .mark svg.xart{stroke:none;fill:var(--muted);width:20px;height:20px}
+header .brand .mark svg.xart{stroke:none;color:var(--muted);width:22px;height:19px}
+/* logo M sem caixa (sem banner), maior */
+header .brand .mark#closeApp{background:none!important;border:0!important;width:38px;height:38px;margin:-3px 0}
 header .newtop .newth .btn.olive{color:var(--muted)}
 header .brand .mark:hover{background:var(--raise)}
 header .brand .mark:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
@@ -571,12 +609,45 @@ header .brand .mark:focus-visible{outline:2px solid var(--orange);outline-offset
 @media (max-width:520px){.rpage{display:none}.rzoom{min-width:38px}}
 </style>
 
+<style>
+/* ecrã de arranque: o M abre como um caderno (lombada, duas páginas, ponto laranja) */
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);transition:opacity .35s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash svg{width:120px;height:105px;overflow:visible}
+#splash .sp{fill:none;stroke:var(--fg);stroke-width:30;stroke-linejoin:round;stroke-linecap:round}
+#splash .half{transform:scaleX(0);transform-box:fill-box}
+#splash .hl{transform-origin:right center}
+#splash .hr{transform-origin:left center}
+#splash .spine{stroke-dasharray:130;stroke-dashoffset:130;animation:spDraw .35s ease-out .1s forwards}
+#splash .hl{animation:spOpen .7s cubic-bezier(.2,.9,.3,1) .4s forwards}
+#splash .hr{animation:spOpen .7s cubic-bezier(.2,.9,.3,1) .55s forwards}
+#splash .dot{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center;animation:spPop .45s cubic-bezier(.3,1.7,.5,1) 1.2s forwards}
+#splash .ring{opacity:0;transform-box:fill-box;transform-origin:center;animation:spRing .8s ease-out 1.3s forwards}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+@keyframes spOpen{to{transform:scaleX(1)}}
+@keyframes spPop{to{opacity:1;transform:scale(1)}}
+@keyframes spRing{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation:none!important;stroke-dashoffset:0!important;transform:none!important;opacity:1!important}#splash .ring{opacity:0!important}}
+</style>
+<div id="splash" aria-hidden="true">
+  <svg viewBox="96 60 320 336">
+    <path class="sp spine" d="M256 242v130"/>
+    <path class="sp half hl" d="M120 372V150l136 92"/>
+    <path class="sp half hr" d="M256 242l136-92v222"/>
+    <circle class="ring" cx="256" cy="150" r="21" fill="none" stroke="#ff7a1f" stroke-width="6"/>
+    <circle class="dot" cx="256" cy="150" r="21" fill="#ff7a1f"/>
+  </svg>
+</div>
+<script>
+(function(){ var el=document.getElementById('splash'); var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(function(){ el.classList.add('out'); setTimeout(function(){ el.remove(); },400); }, reduce?600:1950); })();
+</script>
 <div class="wrap" id="lib">
   <header>
     <div class="brand">
-      <div class="mark" id="closeApp" role="button" tabindex="0" aria-haspopup="menu" aria-label="Menu" title="Menu"><svg class="xart" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.9 3.7Q13.6 10.4 20.3 20.1Q10.5 13.7 3.9 3.7Z"/><path d="M19.7 4.1Q13.3 13.4 4.4 20.2Q10.7 10.8 19.7 4.1Z"/><circle cx="21" cy="21" r=".75"/></svg></div>
+      <div class="mark" id="closeApp" role="button" tabindex="0" aria-haspopup="menu" aria-label="Menu" title="Menu"><svg class="xart" viewBox="96 116 320 280" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"><path d="M120 372V150l136 92 136-92v222"/><path d="M256 242v130"/></g><circle cx="256" cy="150" r="24" fill="#ff7a1f"/></svg></div>
       <div class="appmenu" id="appMenu" role="menu" hidden><button type="button" class="amclose" id="amClose" role="menuitem" aria-label="Close app" title="Close app">CLOSE<br>APP</button><button type="button" class="amtheme" data-t="dark" role="menuitem" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><button type="button" class="amtheme" data-t="mid" role="menuitem" aria-label="Grey mode" title="Grey mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button><button type="button" class="amtheme" data-t="light" role="menuitem" aria-label="Light mode" title="Light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button></div>
-      <div id="spaceHit"><h1><span class="e" id="spaceName" role="button" tabindex="0" aria-label="Change space" title="Change space">NOTES</span></h1></div>
+      <div id="spaceHit"><h1><span class="e" id="spaceName"><span class="my">M<span class="y">y</span></span><span class="nt">Notes</span></span></h1></div>
     </div>
   <section class="panel banner newtop" aria-label="New Topic">
     <form class="newth" id="newTh" autocomplete="off">
@@ -592,6 +663,7 @@ header .brand .mark:focus-visible{outline:2px solid var(--orange);outline-offset
   <div class="libgrid">
     <section class="panel banner" id="thBanner" aria-label="Topics">
       <nav class="themes" id="themes" aria-label="Topics"></nav>
+      <button type="button" class="thfold" id="thFold" aria-pressed="false" aria-label="Show one line" title="Show one line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6 0 9.5 7 9.5 7a17 17 0 0 1-3 3.8M6.6 6.6C3.9 8.4 2.5 12 2.5 12S6 19 12 19c1.9 0 3.6-.6 5-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button>
       <button type="button" class="thspace" id="thSpace" aria-haspopup="menu" aria-expanded="false" aria-label="Change space" title="Change space"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
       <button type="button" class="thcat" id="thCat" aria-haspopup="menu" aria-expanded="false" aria-label="Topics" title="Topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
       <div class="thpop" id="thPop" role="menu" hidden></div>
@@ -625,6 +697,13 @@ header .brand .mark:focus-visible{outline:2px solid var(--orange);outline-offset
 <div class="undo" id="undoBar" role="status" hidden><span id="undoTxt"></span><button type="button" id="undoBtn">Undo</button></div>
 
 <div class="reader" id="reader" hidden>
+  <div class="rtools" id="rTools" role="toolbar" aria-label="Reading options" hidden>
+    <button type="button" class="rtb" id="rtDark" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    <span class="rtsep" aria-hidden="true"></span>
+    <button type="button" class="rtb rta" id="rtSmall" aria-label="Smaller text" title="Smaller text"><span class="a1">A</span><span class="pm">−</span></button>
+    <span class="rtz" id="rtZoom">100%</span>
+    <button type="button" class="rtb rta" id="rtBig" aria-label="Bigger text" title="Bigger text"><span class="a2">A</span><span class="pm">+</span></button>
+  </div>
   <div class="rnav" hidden>
     <button class="rnb" id="rPrev" type="button" aria-label="Previous PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
     <button class="rnb" id="rNext" type="button" aria-label="Next PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -86404,8 +86483,15 @@ const pdfjsBuild = 'ce8716743';
   const navEl=$('themes');
   navEl.addEventListener('pointerdown', e=>{
     const b=e.target.closest('.th'); if(!b || b.dataset.id==='all' || e.button>0) return;
-    drag={ el:b, x:e.clientX, y:e.clientY, moved:false, pid:e.pointerId };
+    const r0=b.getBoundingClientRect();
+    drag={ el:b, x:e.clientX, y:e.clientY, moved:false, pid:e.pointerId, ox:e.clientX-r0.left, oy:e.clientY-r0.top };
   });
+  // põe o tópico arrastado debaixo do dedo (mesmo depois de mudar de lugar na lista)
+  function followDrag(cx,cy){
+    const el=drag.el; el.style.transform='none';
+    const r=el.getBoundingClientRect();
+    el.style.transform=`translate(${cx-drag.ox-r.left}px,${cy-drag.oy-r.top}px)`;
+  }
   window.addEventListener('pointermove', e=>{
     if(!drag || e.pointerId!==drag.pid) return;
     if(!drag.moved){
@@ -86414,21 +86500,28 @@ const pdfjsBuild = 'ce8716743';
       try{ drag.el.setPointerCapture(e.pointerId); }catch(_){}
     }
     e.preventDefault();
+    drag.el.style.pointerEvents='none';
     const over=document.elementFromPoint(e.clientX, e.clientY);
+    drag.el.style.pointerEvents='';
     const t=over && over.closest && over.closest('.th');
-    if(!t || t===drag.el || t.dataset.id==='all' || t.parentNode!==navEl) return;
-    const r=t.getBoundingClientRect();
-    const sameRow = e.clientY>=r.top && e.clientY<=r.bottom;
-    const before = sameRow ? e.clientX < r.left + r.width/2 : e.clientY < r.top + r.height/2;
-    navEl.insertBefore(drag.el, before ? t : t.nextSibling);
+    if(t && t!==drag.el && t.dataset.id!=='all' && t.parentNode===navEl){
+      const r=t.getBoundingClientRect();
+      const sameRow = e.clientY>=r.top && e.clientY<=r.bottom;
+      const before = sameRow ? e.clientX < r.left + r.width/2 : e.clientY < r.top + r.height/2;
+      navEl.insertBefore(drag.el, before ? t : t.nextSibling);
+    }
+    followDrag(e.clientX, e.clientY);
   }, { passive:false });
   async function endDrag(e){
     if(!drag || (e && e.pointerId!==drag.pid)) return;
     const d=drag; drag=null;
     if(!d.moved) return;
-    d.el.classList.remove('dragging'); navEl.classList.remove('sorting');
+    d.el.classList.remove('dragging'); navEl.classList.remove('sorting'); d.el.style.transform='';
     dragJustEnded=true; setTimeout(()=>{ dragJustEnded=false; },60);
     const ids=[...navEl.querySelectorAll('.th')].map(x=>x.dataset.id).filter(id=>id!=='all');
+    await saveThemeOrder(ids);
+  }
+  async function saveThemeOrder(ids){
     const byId=new Map(S.themes.map(t=>[t.id,t]));
     const changed=[];
     const moved=ids.map(id=>byId.get(id)).filter(Boolean), rest=S.themes.filter(t=>!ids.includes(t.id));
@@ -86560,10 +86653,11 @@ const pdfjsBuild = 'ce8716743';
   const capT=s=>String(s||'').toLocaleUpperCase();
   // três espaços (STUDY, FINANCE, SELF); cada tópico pertence a um espaço (os antigos ficam em STUDY)
   const SPACES=['notes','study','finance','self'];
+  try{ const o=JSON.parse(localStorage.getItem('el-spaces')||'null'); if(Array.isArray(o) && o.length===SPACES.length && SPACES.every(x=>o.includes(x))) SPACES.splice(0,SPACES.length,...o); }catch(e){}
   // nome mostrado de cada espaço (o identificador interno 'finance' mantém-se, para não perder os tópicos)
   const spaceLabel=sp=>({notes:'NOTES',study:'STUDY',finance:'FINANCES',self:'SELF'})[sp]||sp.toUpperCase();
   S.space='notes'; // a app começa sempre em NOTES
-  const ST=()=>S.themes.filter(t=>(t.space||'study')===S.space);
+  const ST=()=>S.themes; // já não há espaços: todos os tópicos
   const bKey=b=>(b.order ?? b.created ?? 0);
   function currentList(){
     const th=S.themes.find(t=>t.id===S.sel), nm=b=>(b.file||b.title||'').replace(/\.pdf$/i,'');
@@ -86719,12 +86813,20 @@ const pdfjsBuild = 'ce8716743';
   const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>';
   const EYE_OFF=$('thHide').innerHTML;
   function drawThHide(){ const h=$('thBanner').classList.contains('thcol'); $('thHide').innerHTML=h?EYE:EYE_OFF; $('thHide').setAttribute('aria-pressed',String(h)); $('thHide').setAttribute('aria-label',h?'Show Topics':'Hide Topics'); $('thHide').title=h?'Show Topics':'Hide Topics'; }
-  $('thBanner').classList.add('thcol'); // a app começa sempre com os tópicos escondidos
+  $('thBanner').classList.remove('thcol'); // os tópicos estão sempre visíveis
   drawThHide();
   // espaços: o ícone à esquerda passa STUDY → FINANCE → SELF; o nome da app mostra o espaço atual
+  // banner dos tópicos: completo ou numa só linha (o botão fica sempre no mesmo sítio)
+  {
+    const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const EYEOFF=$('thFold').innerHTML;
+    const drawFold=()=>{ const one=$('thBanner').classList.contains('one'); $('thFold').innerHTML=one?EYE:EYEOFF; $('thFold').setAttribute('aria-pressed',String(one)); const l=one?'Show all Topics':'Show one line'; $('thFold').setAttribute('aria-label',l); $('thFold').title=l; };
+    try{ if(localStorage.getItem('el-thone')==='1') $('thBanner').classList.add('one'); }catch(e){}
+    drawFold();
+    $('thFold').addEventListener('click', ()=>{ const one=$('thBanner').classList.toggle('one'); try{ localStorage.setItem('el-thone', one?'1':'0'); }catch(e){} drawFold(); });
+  }
   function drawSpace(anim){
-    const el=$('spaceName'), txt=spaceLabel(S.space);
-    if(!anim){ el.textContent=txt; return; }
+    return; // nome fixo da app (MYNOTES)
     el.classList.add('sw'); setTimeout(()=>{ el.textContent=txt; el.classList.remove('sw'); if(typeof sizeHit==='function') sizeHit(); },180);
   }
   drawSpace(false);
@@ -86743,17 +86845,23 @@ const pdfjsBuild = 'ce8716743';
   }
   function nextSpace(){ setSpace(SPACES[(SPACES.indexOf(S.space)+1)%SPACES.length]); }
   // ícone de espaços: abre um menu com NOTES / STUDY / FINANCE / SELF (igual ao dos tópicos)
+  // menu de espaços; ao escolher um espaço abre logo o menu de tópicos desse espaço
+  function openSpaceMenu(){
+    closeThPop();
+    const pop=$('thPop'); pop.innerHTML=''; pop.dataset.kind='space';
+    SPACES.forEach(sp=>{ const b=document.createElement('button'); b.type='button'; b.className='thp'; b.setAttribute('role','menuitem'); b.setAttribute('aria-current', String(S.space===sp)); b.textContent=spaceLabel(sp); b.dataset.sp=sp; b.onclick=ev=>{ ev.stopPropagation(); if(popDragJust) return; setSpace(sp); openTopicMenu(); }; pop.appendChild(b); });
+    pop.hidden=false; $('thSpace').setAttribute('aria-expanded','true');
+    setTimeout(()=>document.addEventListener('pointerdown', outThPop, true),0);
+  }
   $('thSpace').addEventListener('click', e=>{
     e.stopPropagation();
     const open=!$('thPop').hidden && $('thPop').dataset.kind==='space';
     closeThPop(); if(open) return;
-    const pop=$('thPop'); pop.innerHTML=''; pop.dataset.kind='space';
-    SPACES.forEach(sp=>{ const b=document.createElement('button'); b.type='button'; b.className='thp'; b.setAttribute('role','menuitem'); b.setAttribute('aria-current', String(S.space===sp)); b.textContent=spaceLabel(sp); b.onclick=ev=>{ ev.stopPropagation(); setSpace(sp); }; pop.appendChild(b); });
-    pop.hidden=false; $('thSpace').setAttribute('aria-expanded','true');
-    setTimeout(()=>document.addEventListener('pointerdown', outThPop, true),0);
+    openSpaceMenu();
   });
   // tocar no nome (STUDY / FINANCE / SELF) também muda de espaço
-  $('spaceHit').addEventListener('click', nextSpace);
+  // tocar no nome do espaço: passa ao espaço seguinte; com os tópicos escondidos mostra o menu do meio com os tópicos desse espaço
+
   $('spaceName').addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); e.stopPropagation(); nextSpace(); } });
   // modo escondido: o ícone de categorias abre um menu com todos os tópicos em botões
   function closeThPop(){ $('thPop').hidden=true; $('thCat').setAttribute('aria-expanded','false'); $('thSpace').setAttribute('aria-expanded','false'); document.removeEventListener('pointerdown', outThPop, true); }
@@ -86762,13 +86870,59 @@ const pdfjsBuild = 'ce8716743';
     e.stopPropagation();
     const open=!$('thPop').hidden && $('thPop').dataset.kind==='topics';
     closeThPop(); if(open) return;
+    openTopicMenu();
+  });
+  function openTopicMenu(){
+    closeThPop();
     const pop=$('thPop'); pop.innerHTML=''; pop.dataset.kind='topics';
-    const mk=(id,name,isT)=>{ const b=document.createElement('button'); b.type='button'; b.className='thp'+(isT?' t':''); b.setAttribute('role','menuitem'); b.setAttribute('aria-current', String(S.sel===id)); b.textContent=name; b.onclick=ev=>{ ev.stopPropagation(); closeThPop(); select(id); }; pop.appendChild(b); };
+    const mk=(id,name,isT)=>{ const b=document.createElement('button'); b.type='button'; b.className='thp'+(isT?' t':''); b.setAttribute('role','menuitem'); b.setAttribute('aria-current', String(S.sel===id)); b.textContent=name; b.dataset.id=id; b.onclick=ev=>{ ev.stopPropagation(); if(popDragJust) return; closeThPop(); select(id); }; pop.appendChild(b); };
     mk('all','All',false);
     ST().forEach(t=>mk(t.id, capT(t.name), true));
     pop.hidden=false; $('thCat').setAttribute('aria-expanded','true');
     setTimeout(()=>document.addEventListener('pointerdown', outThPop, true),0);
+  }
+  // arrastar tópicos e espaços dentro dos menus do cabeçalho para mudar a ordem
+  let pd=null, popDragJust=false;
+  const popEl=$('thPop');
+  popEl.addEventListener('pointerdown', e=>{
+    const b=e.target.closest('.thp'); if(!b || e.button>0 || b.dataset.id==='all') return;
+    const r0=b.getBoundingClientRect();
+    pd={ el:b, x:e.clientX, y:e.clientY, moved:false, pid:e.pointerId, ox:e.clientX-r0.left, oy:e.clientY-r0.top };
   });
+  window.addEventListener('pointermove', e=>{
+    if(!pd || e.pointerId!==pd.pid) return;
+    if(!pd.moved){ if(Math.hypot(e.clientX-pd.x, e.clientY-pd.y)<6) return; pd.moved=true; pd.el.classList.add('dragging'); try{ pd.el.setPointerCapture(e.pointerId); }catch(_){} }
+    e.preventDefault();
+    pd.el.style.pointerEvents='none';
+    const over=document.elementFromPoint(e.clientX, e.clientY);
+    pd.el.style.pointerEvents='';
+    const t=over && over.closest && over.closest('.thp');
+    if(t && t!==pd.el && t.parentNode===popEl && t.dataset.id!=='all'){
+      const r=t.getBoundingClientRect();
+      const sameRow = e.clientY>=r.top && e.clientY<=r.bottom;
+      const before = sameRow ? e.clientX < r.left + r.width/2 : e.clientY < r.top + r.height/2;
+      popEl.insertBefore(pd.el, before ? t : t.nextSibling);
+    }
+    pd.el.style.transform='none';
+    const r=pd.el.getBoundingClientRect();
+    pd.el.style.transform=`translate(${e.clientX-pd.ox-r.left}px,${e.clientY-pd.oy-r.top}px)`;
+  }, { passive:false });
+  async function endPopDrag(e){
+    if(!pd || (e && e.pointerId!==pd.pid)) return;
+    const d=pd; pd=null;
+    if(!d.moved) return;
+    d.el.classList.remove('dragging'); d.el.style.transform='';
+    popDragJust=true; setTimeout(()=>{ popDragJust=false; },80);
+    if(popEl.dataset.kind==='space'){
+      const order=[...popEl.querySelectorAll('.thp')].map(x=>x.dataset.sp).filter(Boolean);
+      if(order.length===SPACES.length){ SPACES.splice(0,SPACES.length,...order); try{ localStorage.setItem('el-spaces', JSON.stringify(order)); }catch(_){} }
+    } else {
+      const ids=[...popEl.querySelectorAll('.thp')].map(x=>x.dataset.id).filter(id=>id && id!=='all');
+      await saveThemeOrder(ids); render();
+    }
+  }
+  window.addEventListener('pointerup', endPopDrag);
+  window.addEventListener('pointercancel', endPopDrag);
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('thPop').hidden) closeThPop(); });
   $('thHide').addEventListener('click', ()=>{
     closeThPop(); const h=$('thBanner').classList.toggle('thcol'); try{ localStorage.setItem('el-thhide', h?'1':'0'); }catch(e){} drawThHide(); });
@@ -87072,6 +87226,7 @@ const pdfjsBuild = 'ce8716743';
     if(R.doc){ R.doc.destroy(); R.doc=null; }
     R.book=null; R.pages=[]; $('pagesIn').innerHTML='';
     $('reader').hidden=true; $('reader').classList.remove('immersive'); document.body.style.overflow='';
+    clearTimeout(rtShowT); hideTools();
     render();
   }
   function setZoom(z){
@@ -87111,13 +87266,31 @@ const pdfjsBuild = 'ce8716743';
   let tap1=null, swallowUntil=0;
   // impede que o segundo toque abra o PDF que fica por baixo depois de voltar à biblioteca
   document.addEventListener('click', e=>{ if(Date.now()<swallowUntil){ e.preventDefault(); e.stopPropagation(); } }, true);
+  // ---------- barra de leitura (modo escuro e tamanho do texto) ----------
+  const rTools=$('rTools'); let rtHide=0, rtShowT=0, pdAt=null;
+  function hideTools(){ clearTimeout(rtHide); rTools.classList.remove('show'); setTimeout(()=>{ if(!rTools.classList.contains('show')) rTools.hidden=true; },240); }
+  function showTools(){ $('rtZoom').textContent=Math.round(R.zoom*100)+'%'; rTools.hidden=false; requestAnimationFrame(()=>rTools.classList.add('show')); clearTimeout(rtHide); rtHide=setTimeout(hideTools,3500); }
+  function toggleTools(){ if(rTools.classList.contains('show')) hideTools(); else showTools(); }
+  rTools.addEventListener('pointerdown', ()=>{ clearTimeout(rtHide); rtHide=setTimeout(hideTools,3500); });
+  try{ if(localStorage.getItem('el-rdark')==='1') $('reader').classList.add('rdark'); }catch(e){}
+  $('rtDark').setAttribute('aria-pressed', String($('reader').classList.contains('rdark')));
+  $('rtDark').addEventListener('click', ()=>{ const on=$('reader').classList.toggle('rdark'); $('rtDark').setAttribute('aria-pressed', String(on)); try{ localStorage.setItem('el-rdark', on?'1':'0'); }catch(e){} });
+  $('rtBig').addEventListener('click', ()=>{ setZoom(R.zoom*1.15); $('rtZoom').textContent=Math.round(R.zoom*100)+'%'; });
+  $('rtSmall').addEventListener('click', ()=>{ setZoom(R.zoom/1.15); $('rtZoom').textContent=Math.round(R.zoom*100)+'%'; });
+  $('pages').addEventListener('pointerdown', e=>{ pdAt={x:e.clientX,y:e.clientY}; }, true);
   $('pages').addEventListener('pointerup', e=>{
     if(e.pointerType==='mouse' || !e.isPrimary || $('reader').hidden) return;
     const now=Date.now();
     if(pinch || now-pinchEnd<400){ tap1=null; return; }
-    if(tap1 && now-tap1.t<320 && Math.abs(e.clientX-tap1.x)<30 && Math.abs(e.clientY-tap1.y)<30){ tap1=null; swallowUntil=now+500; if(R.zoom>1.001){ fitScreen(); return; } closeReader(); return; }
+    if(tap1 && now-tap1.t<320 && Math.abs(e.clientX-tap1.x)<30 && Math.abs(e.clientY-tap1.y)<30){ tap1=null; clearTimeout(rtShowT); swallowUntil=now+500; if(R.zoom>1.001){ fitScreen(); return; } closeReader(); return; }
     tap1={t:now, x:e.clientX, y:e.clientY};
+    // um só toque (sem arrastar): mostra ou esconde a barra de leitura
+    const moved = pdAt && Math.hypot(e.clientX-pdAt.x, e.clientY-pdAt.y) > 10;
+    clearTimeout(rtShowT); if(!moved) rtShowT=setTimeout(toggleTools, 330);
   });
+  // rato: um clique mostra a barra; duplo clique continua a fazer o mesmo de antes
+  $('pages').addEventListener('click', e=>{ if(e.pointerType && e.pointerType!=='mouse') return; if($('reader').hidden) return; clearTimeout(rtShowT); if(e.detail===1) rtShowT=setTimeout(toggleTools, 330); });
+  $('pages').addEventListener('dblclick', ()=>clearTimeout(rtShowT), true);
   // roda do rato: cada movimento muda exatamente uma página (para cima = anterior, para baixo = seguinte)
   let wAcc=0, wLast=0, wT;
   $('pages').addEventListener('wheel', e=>{
