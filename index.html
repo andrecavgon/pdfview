@@ -575,6 +575,20 @@ header .brand .mark#closeApp{background:none!important;border:0!important;width:
 header .newtop .newth .btn.olive{color:var(--muted)}
 header .brand .mark:hover{background:var(--raise)}
 header .brand .mark:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+/* sem nome da app; New Topic mais largo, centrado no ecrã, com o + lá dentro */
+header .brand #spaceHit{display:none}
+header{position:relative}
+header .panel.banner.newtop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;width:min(420px,calc(100% - 104px));max-width:none;flex:none}
+header .newtop .newth{position:relative;gap:0}
+header .newtop .newth input{width:100%;padding:0 40px 0 12px}
+header .newtop .newth .btn.olive{position:absolute;right:1px;top:1px;bottom:1px;height:auto;width:36px;background:none!important;border:0;border-radius:0 9px 9px 0;display:grid;place-items:center}
+header .newtop .newth .btn.olive:hover{color:var(--fg)}
+header .fsbtn{margin-left:auto}
+/* New Topic com metade da largura, centrado e um pouco mais abaixo; menos espaço em cima do cabeçalho */
+header .panel.banner.newtop{width:min(260px,calc((100% - 104px) * .64));transform:translate(-50%,calc(-50% + 6px))}
+#lib.wrap{padding-top:10px}
+/* se houver botão "Instalar app" ou aviso à direita, o New Topic ocupa o espaço entre o logo e esse botão */
+header.hasr .panel.banner.newtop{position:static;transform:none;width:auto;flex:1 1 auto}
 
 .pages{touch-action:pan-y}
 #reader.zoomed .pages{touch-action:pan-x pan-y}
@@ -86833,6 +86847,7 @@ const pdfjsBuild = 'ce8716743';
   // a área invisível vai do início do nome até ao campo New Topic (não mexe na disposição)
   function sizeHit(){ try{ const h=$('spaceHit').getBoundingClientRect(), n=document.querySelector('header .newtop').getBoundingClientRect(); const w=Math.max(h.width, n.left-10-h.left); $('spaceHit').style.setProperty('--hitw', w+'px'); $('spaceHit').style.setProperty('--shift', Math.max(0,(w-h.width)/2)+'px'); }catch(e){} }
   sizeHit(); addEventListener('resize', sizeHit); addEventListener('load', sizeHit);
+  try{ const hr=document.querySelector('header .hdr-r'), hd=document.querySelector('header'); const chk=()=>hd.classList.toggle('hasr', hr.getBoundingClientRect().width>0); new ResizeObserver(chk).observe(hr); chk(); }catch(e){}
   try{ const ro=new ResizeObserver(sizeHit); ['header','header .brand','header .newtop','#installBtn','#fsBtn','#status','header .hdr-r'].forEach(q=>{ const el=document.querySelector(q); if(el) ro.observe(el); }); }catch(e){}
   try{ document.fonts.ready.then(sizeHit); }catch(e){}
   try{ new MutationObserver(()=>requestAnimationFrame(sizeHit)).observe(document.querySelector('header'),{subtree:true,attributes:true,attributeFilter:['hidden','class','style'],childList:true}); }catch(e){}
