@@ -2,7 +2,7 @@
    - a página (index.html) vem primeiro da rede, para as atualizações chegarem logo; sem rede usa a cópia guardada
    - ícones e manifest vêm da cópia guardada e são atualizados em segundo plano
    Ao mudar a app, aumenta o número da versão abaixo. */
-const VERSION = 'mynotes-v22';
+const VERSION = 'mynotes-v23';
 const SHELL = [
   './',
   'index.html',

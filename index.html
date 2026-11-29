@@ -199,8 +199,10 @@ header .brand{position:relative}
 #thBanner{position:relative}
 /* botão branco no canto superior direito: banner dos tópicos numa só linha (ou completo) */
 #thBanner .themes{padding-right:30px}
-.thfold{all:unset;cursor:pointer;position:absolute;top:10px;right:10px;width:28px;height:28px;display:grid;place-items:center;border-radius:7px;color:#cfd0ca;-webkit-tap-highlight-color:transparent}
-.thfold svg{width:17px;height:17px}
+.thfold{all:unset;cursor:pointer;position:absolute;top:10px;right:10px;width:28px;height:28px;display:grid;place-items:center;border-radius:7px;color:var(--muted);-webkit-tap-highlight-color:transparent}
+.thfold svg{width:15px;height:15px}
+/* em hide: banner com a altura de uma linha, sem tópicos, só o ícone de mostrar */
+#thBanner.one .themes{visibility:hidden;pointer-events:none}
 .thfold:focus-visible{outline:2px solid var(--orange)}
 #thBanner.one .themes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
 #thBanner.one .themes::-webkit-scrollbar{display:none}
