@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2b2d29">
-<script>document.documentElement.dataset.theme="mid"; /* a app começa sempre no modo intermédio */</script>
+<script>(function(){var t="mid";try{t=localStorage.getItem("el-theme")||"mid";}catch(e){} if(t!=="dark") document.documentElement.dataset.theme=t;})(); /* a app abre no último modo usado (intermédio na primeira vez) */</script>
 <title>MyNotes</title>
 <meta name="description" content="Biblioteca de PDF por tópicos, com leitor em ecrã inteiro. Funciona offline.">
 <link rel="manifest" href="mynotes.webmanifest">
@@ -315,10 +315,10 @@ header .brand #spaceHit{position:relative}
 .tmenu .mrow .mi{flex:1;justify-content:center;padding:10px 0}
 .tmenu{min-width:0;width:120px;padding:4px}
 .tmenu #addLbl{justify-content:center;font-size:12px;gap:7px;padding:7px 8px}
-.tmenu #addLbl svg{width:15px;height:15px}
+.tmenu #addLbl svg{width:17px;height:17px}
 .tmenu .mrow{margin-top:2px;padding-top:3px;gap:0}
 .tmenu .mrow .mi{padding:7px 0}
-.tmenu .mrow .mi svg{width:16px;height:16px}
+.tmenu .mrow .mi svg{width:18px;height:18px}
 /* separador entre o lápis e o lixo */
 .tmenu .mrow{position:relative}
 .tmenu .mrow:has(#editTh:not([hidden])):has(#delTh:not([hidden]))::after{content:"";position:absolute;left:50%;top:50%;width:1px;height:16px;transform:translate(-50%,-50%);background:var(--line);pointer-events:none}
@@ -381,7 +381,7 @@ header .brand #spaceHit{position:relative}
 .more svg{width:13px;height:13px}
 .bmenu{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:4;display:flex;gap:2px;padding:3px;background:var(--raise);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .bmenu button{all:unset;cursor:pointer;width:30px;height:30px;border-radius:7px;display:grid;place-items:center;color:var(--muted)}
-.bmenu button svg{width:15px;height:15px}
+.bmenu button svg{width:17px;height:17px}
 .bmenu button:hover{background:var(--olive-soft);color:var(--fg)}
 .bmenu button.ren{color:var(--olive-hi)}
 .bmenu button.mov{color:#22707e}
@@ -585,7 +585,19 @@ header .newtop .newth{position:relative;gap:0}
 header .newtop .newth input{width:100%;padding:0 40px 0 12px}
 header .newtop .newth .btn.olive{position:absolute;right:1px;top:1px;bottom:1px;height:auto;width:36px;background:none!important;border:0;border-radius:0 9px 9px 0;display:grid;place-items:center}
 header .newtop .newth .btn.olive:hover{color:var(--fg)}
-header .fsbtn{margin-left:auto}
+header .brand{margin-right:auto}
+header .fsbtn{margin-left:0}
+/* lâmpada no canto superior direito: alterna escuro → cinzento → claro */
+header .modebtn{all:unset;cursor:pointer;order:99;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--muted);flex:none;-webkit-tap-highlight-color:transparent}
+header .modebtn svg{width:16px;height:16px}
+header .modebtn:hover{color:var(--fg)}
+header .modebtn:focus-visible{outline:2px solid var(--orange)}
+.appmenu .amback{color:#fff;position:relative}
+.appmenu .amback::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--line)}
+:root[data-theme=light] .appmenu .amback{color:var(--fg)}
+/* em hide: o banner dos tópicos desaparece (fica só o olho, no mesmo sítio) e o que está por baixo sobe */
+#thBanner.one{background:transparent!important;border-color:transparent!important;padding:0!important;height:38px;min-height:0}
+#thBanner.one .themes{display:none}
 /* New Topic com metade da largura, centrado e um pouco mais abaixo; menos espaço em cima do cabeçalho */
 header .panel.banner.newtop{width:min(260px,calc((100% - 104px) * .64));transform:translate(-50%,calc(-50% + 6px))}
 #lib.wrap{padding-top:10px}
@@ -662,7 +674,7 @@ header.hasr .panel.banner.newtop{position:static;transform:none;width:auto;flex:
   <header>
     <div class="brand">
       <div class="mark" id="closeApp" role="button" tabindex="0" aria-haspopup="menu" aria-label="Menu" title="Menu"><svg class="xart" viewBox="96 116 320 280" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"><path d="M120 372V150l136 92 136-92v222"/><path d="M256 242v130"/></g><circle cx="256" cy="150" r="24" fill="#ff7a1f"/></svg></div>
-      <div class="appmenu" id="appMenu" role="menu" hidden><button type="button" class="amclose" id="amClose" role="menuitem" aria-label="Close app" title="Close app">CLOSE<br>APP</button><button type="button" class="amtheme" data-t="dark" role="menuitem" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><button type="button" class="amtheme" data-t="mid" role="menuitem" aria-label="Grey mode" title="Grey mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button><button type="button" class="amtheme" data-t="light" role="menuitem" aria-label="Light mode" title="Light mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button></div>
+      <div class="appmenu" id="appMenu" role="menu" hidden><button type="button" class="amclose" id="amClose" role="menuitem" aria-label="Close app" title="Close app">CLOSE<br>APP</button><button type="button" class="amback" id="amBack" role="menuitem" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button></div>
       <div id="spaceHit"><h1><span class="e" id="spaceName"><span class="my">M<span class="y">y</span></span><span class="nt">Notes</span></span></h1></div>
     </div>
   <section class="panel banner newtop" aria-label="New Topic">
@@ -671,6 +683,7 @@ header.hasr .panel.banner.newtop{position:static;transform:none;width:auto;flex:
       <button class="btn olive" type="submit" aria-label="Add Topic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     </form>
   </section>
+    <button type="button" class="modebtn" id="modeBtn" aria-label="Mode" title="Mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>
     <button type="button" class="fsbtn" id="fsBtn" aria-label="Ecrã inteiro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg></button>
     <div class="hdr-r"><div class="status" id="status" role="status" hidden><span class="dot"></span><span id="statusText"></span></div><button type="button" class="instbtn" id="installBtn" hidden aria-label="Instalar app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar app</button></div>
     <div class="insthint" id="installHint" hidden role="dialog" aria-label="Como instalar"><p id="installHintText"></p><button type="button" class="instbtn" id="installHintClose">OK</button></div>
@@ -86486,6 +86499,8 @@ const pdfjsBuild = 'ce8716743';
     readyRes();
     try{ const s=localStorage.getItem('el-sel'); if(s && (s==='all' || ST().some(t=>t.id===s))) S.sel=s; }catch(e){}
     render();
+    // reabre o PDF que estava aberto quando a app foi fechada (na mesma página)
+    try{ const o=localStorage.getItem('el-open'); const ob=o && S.books.find(x=>x.id===o); if(ob) setTimeout(()=>openReader(ob), 0); else if(o) localStorage.removeItem('el-open'); }catch(e){}
   }
   function memStore(){
     const files=new Map();
@@ -87016,6 +87031,10 @@ const pdfjsBuild = 'ce8716743';
   });
   document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') commitPending(); });
   window.addEventListener('pagehide', commitPending);
+  // grava logo a página atual do PDF aberto quando a app vai para segundo plano ou fecha
+  const savePage=()=>{ try{ if(R.book && R.cur){ R.book.page=R.cur; S.store.saveBook(R.book).catch(()=>{}); } }catch(e){} };
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') savePage(); });
+  window.addEventListener('pagehide', savePage);
 
   // ---------- adicionar PDFs ----------
   // em «All» não se adicionam PDF: só dentro de um tópico
@@ -87169,7 +87188,7 @@ const pdfjsBuild = 'ce8716743';
     if(R.book && R.book!==b){ R.book.page=R.cur||R.book.page; S.store.saveBook(R.book).catch(()=>{}); }
     if(R.doc){ R.doc.destroy(); R.doc=null; }
     R.pages=[];
-    R.book=b; R.zoom=1; R.cur=0; R.bg=null; R.scroll=false;
+    R.book=b; R.zoom=1; R.cur=0; R.bg=null; R.scroll=false; try{ localStorage.setItem('el-open', b.id); }catch(e){}
     const L=currentList(), ix=L.indexOf(b);
     $('rPrev').disabled = ix<=0; $('rNext').disabled = ix<0 || ix>=L.length-1;
     $('pages').scrollTop=0;
@@ -87241,7 +87260,7 @@ const pdfjsBuild = 'ce8716743';
     if(R.io) R.io.disconnect();
     if(R.book){ R.book.page=R.cur||R.book.page; S.store.saveBook(R.book).catch(()=>{}); }
     if(R.doc){ R.doc.destroy(); R.doc=null; }
-    R.book=null; R.pages=[]; $('pagesIn').innerHTML='';
+    R.book=null; R.pages=[]; $('pagesIn').innerHTML=''; try{ localStorage.removeItem('el-open'); }catch(e){}
     $('reader').hidden=true; $('reader').classList.remove('immersive'); document.body.style.overflow='';
     clearTimeout(rtShowT); hideTools();
     render();
@@ -87475,11 +87494,11 @@ const pdfjsBuild = 'ce8716743';
   }
   // o logo abre um menu: modo claro/escuro e fechar
   const menu = document.getElementById('appMenu');
-  const tBtns = [...menu.querySelectorAll('.amtheme')];
+  const modeBtn = document.getElementById('modeBtn');
   const theme = () => document.documentElement.dataset.theme || 'dark';
   function setTheme(t){ if (t === 'dark') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; try { localStorage.setItem('el-theme', t); } catch(e) {} drawTheme(); }
   // o tema ativo fica realçado
-  function drawTheme(){ tBtns.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.t === theme())));
+  function drawTheme(){ if (modeBtn){ const n = ({dark:'Dark mode', mid:'Grey mode', light:'Light mode'})[theme()]; modeBtn.setAttribute('aria-label', n); modeBtn.title = n; }
     const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', ({light:'#ffffff', mid:'#2b2d29'})[theme()] || '#111310'); }
   drawTheme();
   const closeMenu = () => { menu.hidden = true; document.removeEventListener('pointerdown', out, true); };
@@ -87488,7 +87507,8 @@ const pdfjsBuild = 'ce8716743';
   b.addEventListener('click', toggleMenu);
   b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggleMenu(); } });
   // ordem: CLOSE APP · escuro · intermédio · claro
-  tBtns.forEach(x => x.addEventListener('click', () => { setTheme(x.dataset.t); closeMenu(); }));
+  if (modeBtn) modeBtn.addEventListener('click', () => { const o = ['dark','mid','light']; setTheme(o[(o.indexOf(theme()) + 1) % 3]); });
+  document.getElementById('amBack').addEventListener('click', closeMenu);
   document.getElementById('amClose').addEventListener('click', () => { closeMenu(); closeApp(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) closeMenu(); });
 })();
