@@ -20,7 +20,7 @@ export function Footer() {
             <a className="rede" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (abre noutro separador)" title="Instagram"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" fillRule="evenodd" d="M7.2 2.2h9.6a5 5 0 0 1 5 5v9.6a5 5 0 0 1-5 5H7.2a5 5 0 0 1-5-5V7.2a5 5 0 0 1 5-5z M12 7.2a4.8 4.8 0 1 0 0 9.6 4.8 4.8 0 1 0 0-9.6z M12 8.9a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 1 0 0-6.2z M17.4 5.5a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 1 0 0-2.2z" /></svg></a>
           </div>
         </div>
-        <small>© 2027 Na Linha. Todos os direitos reservados. · <Link className="foot-admin" href="/login/" rel="nofollow">Área privada</Link></small>
+        <small>© 2027 Na Linha. Todos os direitos reservados.</small>
       </div>
     </footer>
   );
