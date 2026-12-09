@@ -36,3 +36,11 @@ Já **não é uma exportação estática**: precisa de um servidor Next.js (Node
 **Livros (folha Google)** (`/dashboard/livros/`): cola o link de uma folha publicada na web (Ficheiro → Partilhar → Publicar na Web → CSV). Só se aceitam endereços `https://docs.google.com/spreadsheets/…`. Cabeçalhos: `titulo`, `autores`, `editora`, `tema`, `tema2`. “Testar” mostra quantos livros leu; “Guardar” liga a folha. O site relê-a de 5 em 5 minutos (ou logo, com “Atualizar o site agora”). Se a folha falhar, o site usa o catálogo `data/catalogo.csv`. As páginas dos livros são geradas sob pedido, por isso livros novos na folha ganham página sem nova compilação.
 
 **Cor do texto:** em cada campo de texto de um espaço (rubrica, título, texto) há um ícone “A” que alterna a cor entre preto e branco, com pré-visualização. Corre outra vez `supabase/home_and_settings.sql` para criar as colunas de cor (o SQL pode ser corrido várias vezes sem problema).
+
+## Adicionar livros pelo editor (liga à folha Google)
+
+Em `/dashboard/livros/` → **Adicionar um livro**: escreves o título (ou o ISBN) e o editor sugere livros (Google Books) e preenche autor e editora; escolhes o tema, confirmas e carregas em **Adicionar à folha**. O livro é acrescentado à tua folha por um pequeno script do Google (Apps Script); recusa repetidos e campos que comecem por `=` ou `@`.
+
+**Ligar uma única vez:** a própria página mostra o código do script e os passos (Extensões → Apps Script → Implementar como Aplicação Web, acesso “Qualquer pessoa”). Depois define no servidor `SHEETS_SCRIPT_URL` (endereço `…/exec`) e `SHEETS_SCRIPT_TOKEN` (o segredo que pões no script) e volta a publicar. O segredo fica só no servidor.
+
+O site lê a folha publicada na web (CSV), que o Google só atualiza passados alguns minutos; o livro novo aparece no site nessa altura.
