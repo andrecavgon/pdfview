@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { exigirEditor } from "@/lib/auth";
-import { COLUNAS_COMPLETAS, lerId, mensagemErroBD, type Post } from "@/lib/blog";
+import { COLUNAS_COMPLETAS, faltaColunaImagem, lerId, mensagemErroBD, semImagem, type Post } from "@/lib/blog";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { PostForm } from "@/components/admin/PostForm";
 
@@ -22,7 +22,8 @@ export default async function EditarArtigoPage({
   const { criado, publicado } = await searchParams;
 
   const supabase = await criarClienteServidor();
-  const { data, error } = await supabase.from("blog_posts").select(COLUNAS_COMPLETAS).eq("id", id).maybeSingle();
+  let { data, error } = await supabase.from("blog_posts").select(COLUNAS_COMPLETAS).eq("id", id).maybeSingle();
+  if (faltaColunaImagem(error)) ({ data, error } = await supabase.from("blog_posts").select(semImagem(COLUNAS_COMPLETAS)).eq("id", id).maybeSingle());
   if (error) {
     return (
       <>
@@ -32,7 +33,7 @@ export default async function EditarArtigoPage({
     );
   }
   if (!data) notFound();
-  const post = data as Post;
+  const post = { ...(data as unknown as Post), image_path: (data as { image_path?: string | null }).image_path ?? null } as Post;
 
   return (
     <>

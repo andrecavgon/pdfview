@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { exigirEditor, obterEditor } from "@/lib/auth";
-import { lerId, mensagemErroBD, validarArtigo } from "@/lib/blog";
+import { IMAGEM_MAX_BYTES, IMAGENS_BUCKET, detetarImagem, faltaColunaImagem, lerId, mensagemErroBD, validarArtigo } from "@/lib/blog";
 import { supabaseConfigurado, variaveisEmFalta } from "@/lib/supabase/config";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
@@ -76,6 +76,8 @@ export async function alterarPalavraPasse(_anterior: Estado, f: FormData): Promi
 
 /* ---------- Artigos ---------- */
 
+type Cliente = Awaited<ReturnType<typeof criarClienteServidor>>;
+
 function atualizarCaches(id?: number) {
   revalidatePath("/");
   revalidatePath("/blog/");
@@ -84,6 +86,43 @@ function atualizarCaches(id?: number) {
   if (id) {
     revalidatePath(`/blog/${id}/`);
     revalidatePath(`/dashboard/posts/${id}/edit/`);
+  }
+}
+
+/** Valida o ficheiro de imagem (tamanho e tipo verdadeiro) antes de qualquer gravação. */
+async function lerImagem(f: FormData): Promise<{ erro: string } | { ficheiro: File; bytes: Uint8Array; ext: string; mime: string } | null> {
+  const bruto = f.get("image");
+  if (!(bruto instanceof File) || bruto.size === 0) return null;
+  if (bruto.size > IMAGEM_MAX_BYTES) return { erro: "A imagem é demasiado grande. O máximo são 5 MB." };
+  const bytes = new Uint8Array(await bruto.arrayBuffer());
+  const tipo = detetarImagem(bytes);
+  if (!tipo) return { erro: "O ficheiro não é uma imagem válida. Usa JPG, PNG, WebP ou GIF." };
+  return { ficheiro: bruto, bytes, ...tipo };
+}
+
+/** Envia a imagem para o Supabase Storage com a sessão do editor e devolve o caminho guardado. */
+async function enviarImagem(supabase: Cliente, img: { bytes: Uint8Array; ext: string; mime: string }): Promise<{ caminho: string } | { erro: string }> {
+  const caminho = `${new Date().getUTCFullYear()}/${crypto.randomUUID()}.${img.ext}`;
+  const { error } = await supabase.storage.from(IMAGENS_BUCKET).upload(caminho, img.bytes, { contentType: img.mime, upsert: false, cacheControl: "31536000" });
+  if (error) {
+    if (/bucket not found/i.test(error.message ?? "")) {
+      return { erro: "O armazenamento de imagens ainda não existe no Supabase. Corre o SQL de supabase/blog_images.sql e tenta outra vez." };
+    }
+    if (/row-level security|unauthorized|not allowed|policy/i.test(error.message ?? "")) {
+      return { erro: "O Supabase recusou o envio da imagem. Confirma que o UID do editor no SQL das imagens é o de BLOG_EDITOR_USER_ID." };
+    }
+    return { erro: "Não foi possível enviar a imagem. Tenta outra vez." };
+  }
+  return { caminho };
+}
+
+/** Apaga uma imagem antiga; uma falha aqui não impede a gravação do artigo. */
+async function apagarImagem(supabase: Cliente, caminho: string | null | undefined) {
+  if (!caminho) return;
+  try {
+    await supabase.storage.from(IMAGENS_BUCKET).remove([caminho]);
+  } catch {
+    // fica um ficheiro órfão, sem consequências para o site
   }
 }
 
@@ -100,51 +139,87 @@ export async function guardarArtigo(_anterior: Estado, f: FormData): Promise<Est
   const id = idTexto ? lerId(idTexto) : null;
   if (idTexto && id === null) return { erro: "O identificador do artigo não é válido." };
 
+  const imagem = await lerImagem(f);
+  if (imagem && "erro" in imagem) return { erro: imagem.erro };
+  const removerImagem = String(f.get("remove_image") ?? "") === "1";
+
   const supabase = await criarClienteServidor();
   const agora = new Date().toISOString();
 
   if (id === null) {
     // Criar: rascunho → published_at = null; publicar → data e hora do servidor.
-    const { data, error } = await supabase
-      .from("blog_posts")
-      .insert({ ...validado.dados, published_at: acao === "publicar" ? agora : null })
-      .select("id")
-      .single();
-    if (error || !data) return { erro: mensagemErroBD(error) };
+    let caminho: string | null = null;
+    if (imagem) {
+      const env = await enviarImagem(supabase, imagem);
+      if ("erro" in env) return { erro: env.erro };
+      caminho = env.caminho;
+    }
+    const linha: Record<string, unknown> = { ...validado.dados, published_at: acao === "publicar" ? agora : null };
+    if (caminho) linha.image_path = caminho;
+    const { data, error } = await supabase.from("blog_posts").insert(linha).select("id").single();
+    if (error || !data) {
+      await apagarImagem(supabase, caminho);
+      return { erro: mensagemErroBD(error) };
+    }
     atualizarCaches(data.id);
     redirect(`/dashboard/posts/${data.id}/edit/?${acao === "publicar" ? "publicado" : "criado"}=1`);
   }
 
-  // Editar: lê o artigo para saber se já tem data de publicação (publica-se uma única vez).
-  const { data: atual, error: erroLer } = await supabase.from("blog_posts").select("id,published_at").eq("id", id).maybeSingle();
-  if (erroLer) return { erro: mensagemErroBD(erroLer) };
+  // Editar: lê o artigo para saber se já tem data de publicação (publica-se uma única vez) e qual é a imagem atual.
+  let leitura = await supabase.from("blog_posts").select("id,published_at,image_path").eq("id", id).maybeSingle();
+  if (faltaColunaImagem(leitura.error)) {
+    if (imagem) return { erro: mensagemErroBD(leitura.error) };
+    leitura = (await supabase.from("blog_posts").select("id,published_at").eq("id", id).maybeSingle()) as typeof leitura;
+  }
+  if (leitura.error) return { erro: mensagemErroBD(leitura.error) };
+  const atual = leitura.data as { id: number; published_at: string | null; image_path?: string | null } | null;
   if (!atual) return { erro: "Este artigo já não existe. Pode ter sido apagado." };
 
   const alteracoes: Record<string, unknown> = { ...validado.dados };
   if (acao === "publicar" && !atual.published_at) alteracoes.published_at = agora;
   if (acao === "rascunho" && atual.published_at) return { erro: "Este artigo já está publicado. Usa Guardar alterações." };
 
+  let novoCaminho: string | null = null;
+  if (imagem) {
+    const env = await enviarImagem(supabase, imagem);
+    if ("erro" in env) return { erro: env.erro };
+    novoCaminho = env.caminho;
+    alteracoes.image_path = novoCaminho;
+  } else if (removerImagem && atual.image_path) {
+    alteracoes.image_path = null;
+  }
+
   const { data: linhas, error } = await supabase.from("blog_posts").update(alteracoes).eq("id", id).select("id");
-  if (error) return { erro: mensagemErroBD(error) };
-  if (!linhas || linhas.length === 0) return { erro: "Este artigo já não existe. Pode ter sido apagado." };
+  if (error || !linhas || linhas.length === 0) {
+    await apagarImagem(supabase, novoCaminho);
+    if (error) return { erro: mensagemErroBD(error) };
+    return { erro: "Este artigo já não existe. Pode ter sido apagado." };
+  }
+  // Só depois de gravar é que se apaga a imagem substituída ou removida.
+  if (novoCaminho || (removerImagem && !imagem)) await apagarImagem(supabase, atual.image_path);
 
   atualizarCaches(id);
   return { ok: acao === "publicar" && !atual.published_at ? "Artigo publicado." : "Alterações guardadas." };
 }
 
-/** Apaga só o artigo indicado. Distingue sucesso de falha e de artigo já apagado. */
+/** Apaga só o artigo indicado (e a sua imagem). Distingue sucesso de falha e de artigo já apagado. */
 export async function apagarArtigo(_anterior: Estado, f: FormData): Promise<Estado> {
   await exigirEditor();
   const id = lerId(f.get("id"));
   if (id === null) return { erro: "O identificador do artigo não é válido." };
 
   const supabase = await criarClienteServidor();
+  let leitura = await supabase.from("blog_posts").select("id,image_path").eq("id", id).maybeSingle();
+  if (faltaColunaImagem(leitura.error)) leitura = (await supabase.from("blog_posts").select("id").eq("id", id).maybeSingle()) as typeof leitura;
+  const caminho = (leitura.data as { image_path?: string | null } | null)?.image_path ?? null;
+
   const { data, error } = await supabase.from("blog_posts").delete().eq("id", id).select("id");
   if (error) return { erro: mensagemErroBD(error) };
   if (!data || data.length === 0) {
     atualizarCaches(id);
     return { erro: "Este artigo já tinha sido apagado." };
   }
+  await apagarImagem(supabase, caminho);
   atualizarCaches(id);
   if (String(f.get("voltar") ?? "") === "lista") redirect("/dashboard/?apagado=1");
   return { ok: "Artigo apagado." };

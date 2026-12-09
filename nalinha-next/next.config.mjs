@@ -7,5 +7,7 @@
 const nextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
+  // O envio de imagens (até 5 MB) passa por uma Server Action; o limite por omissão é 1 MB.
+  experimental: { serverActions: { bodySizeLimit: "6mb" } },
 };
 export default nextConfig;

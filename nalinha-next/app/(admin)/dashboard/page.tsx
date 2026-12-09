@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { exigirEditor } from "@/lib/auth";
-import { COLUNAS_LISTA, formatarData, mensagemErroBD, type Post } from "@/lib/blog";
+import { COLUNAS_LISTA, faltaColunaImagem, formatarData, mensagemErroBD, semImagem, type Post } from "@/lib/blog";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { BotaoApagar } from "@/components/admin/BotaoApagar";
 
@@ -14,9 +14,10 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   await exigirEditor();
   const { apagado } = await searchParams;
   const supabase = await criarClienteServidor();
-  const { data, error } = await supabase.from("blog_posts").select(COLUNAS_LISTA);
+  let { data, error } = await supabase.from("blog_posts").select(COLUNAS_LISTA);
+  if (faltaColunaImagem(error)) ({ data, error } = await supabase.from("blog_posts").select(semImagem(COLUNAS_LISTA)));
 
-  const artigos: Linha[] = ((data ?? []) as Linha[]).slice().sort((a, b) => {
+  const artigos: Linha[] = ((data ?? []) as unknown as Linha[]).slice().sort((a, b) => {
     const da = new Date(a.published_at ?? a.created_at).getTime();
     const db = new Date(b.published_at ?? b.created_at).getTime();
     return db - da;
