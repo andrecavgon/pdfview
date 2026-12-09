@@ -26,3 +26,11 @@ Já **não é uma exportação estática**: precisa de um servidor Next.js (Node
 - `app/(admin)/actions.ts`: Server Actions (entrar com campo-armadilha, terminar sessão, alterar palavra-passe, guardar e apagar artigos).
 - Rascunho = `published_at` vazio. Publicar preenche-o uma única vez; editar mantém a data e o endereço.
 - Páginas públicas com cache de 60 s e `revalidatePath` ao publicar, editar ou apagar.
+
+## Editor da página inicial e folha Google do catálogo
+
+**SQL:** corre também `supabase/home_and_settings.sql` (depois de `blog_posts.sql` e `blog_images.sql`; substitui `EDITOR_USER_UID` pelo mesmo UID). Cria as tabelas `home_slots` e `site_settings`.
+
+**Página inicial** (`/dashboard/pagina-inicial/`): 11 espaços fixos (2 destaques, 3 cartões com foto, 2 da faixa larga, 4 “E mais”). Em cada um mudas rubrica, título, texto, imagem e ligação, com pré-visualização no tamanho real. Não se editam o cabeçalho, os menus, o rodapé nem os tamanhos: o site usa as mesmas classes e a mesma estrutura de sempre. “Repor original” volta ao conteúdo que vem com o site. A ligação só pode apontar para páginas do próprio site.
+
+**Livros (folha Google)** (`/dashboard/livros/`): cola o link de uma folha publicada na web (Ficheiro → Partilhar → Publicar na Web → CSV). Só se aceitam endereços `https://docs.google.com/spreadsheets/…`. Cabeçalhos: `titulo`, `autores`, `editora`, `tema`, `tema2`. “Testar” mostra quantos livros leu; “Guardar” liga a folha. O site relê-a de 5 em 5 minutos (ou logo, com “Atualizar o site agora”). Se a folha falhar, o site usa o catálogo `data/catalogo.csv`. As páginas dos livros são geradas sob pedido, por isso livros novos na folha ganham página sem nova compilação.

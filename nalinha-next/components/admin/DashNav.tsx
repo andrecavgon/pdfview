@@ -8,6 +8,8 @@ import { terminarSessao } from "@/app/(admin)/actions";
 const ITENS = [
   { href: "/dashboard/", rotulo: "Todos os artigos", ativo: (p: string) => p === "/dashboard/" || p === "/dashboard" || /\/dashboard\/posts\/\d+\/edit/.test(p) },
   { href: "/dashboard/posts/new/", rotulo: "Novo Artigo", ativo: (p: string) => p.startsWith("/dashboard/posts/new") },
+  { href: "/dashboard/pagina-inicial/", rotulo: "Página inicial", ativo: (p: string) => p.startsWith("/dashboard/pagina-inicial") },
+  { href: "/dashboard/livros/", rotulo: "Livros (folha Google)", ativo: (p: string) => p.startsWith("/dashboard/livros") },
   { href: "/dashboard/settings/", rotulo: "Definições", ativo: (p: string) => p.startsWith("/dashboard/settings") },
 ];
 

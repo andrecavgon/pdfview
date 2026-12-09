@@ -5,7 +5,8 @@ import { Capa } from "@/components/Capa";
 import { autoresTxt, GENEROS, getLivros } from "@/lib/livros";
 import { slug as mkSlug } from "@/lib/util";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const revalidate = 300;
 export async function generateStaticParams() { return (await getLivros()).map((l) => ({ slug: l.slug })); }
 
 async function achar(slug: string) { return (await getLivros()).find((l) => l.slug === slug); }

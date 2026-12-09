@@ -4,6 +4,7 @@ import { Catalogo } from "@/components/Catalogo";
 import { GENEROS, getLivros } from "@/lib/livros";
 
 export const dynamicParams = false;
+export const revalidate = 300;
 export function generateStaticParams() { return GENEROS.map((g) => ({ g: g.g })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ g: string }> }): Promise<Metadata> {
