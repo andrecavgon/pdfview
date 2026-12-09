@@ -45,6 +45,14 @@ export const SLOT_POR_CHAVE: Record<string, DefSlot> = Object.fromEntries(SLOTS.
 /** Limites de texto, para que o conteúdo caiba sempre no espaço (o tamanho dos cartões não muda). */
 export const LIMITES = { tag: 24, title: 70, text: 120 } as const;
 
+/** Cor do texto de cada campo: branco ou preto. Sem valor guardado, vale a cor original do espaço. */
+export type Cor = "branco" | "preto";
+export const COR_HEX: Record<Cor, string> = { branco: "#fff", preto: "#1c1912" };
+export const ehCor = (v: unknown): v is Cor => v === "branco" || v === "preto";
+export function corPadrao(slot: string): Cor {
+  return slot.startsWith("destaque") || slot === "faixa-direita" || slot.startsWith("emais") ? "branco" : "preto";
+}
+
 export type LinhaSlot = {
   slot: string;
   tag: string | null;
@@ -52,15 +60,21 @@ export type LinhaSlot = {
   text: string | null;
   image_path: string | null;
   href: string | null;
+  tag_color?: string | null;
+  title_color?: string | null;
+  text_color?: string | null;
 };
 
-export const COLUNAS_SLOT = "slot,tag,title,text,image_path,href";
+export const COLUNAS_SLOT = "slot,tag,title,text,image_path,href,tag_color,title_color,text_color";
+export const COLUNAS_SLOT_BASE = "slot,tag,title,text,image_path,href";
 
 /** Valores que o site mostra: o guardado no editor ou, se não houver, o original. */
-export type ConteudoSlot = { tag: string; title: string; text: string; href: string; imagemCaminho: string | null; imagemPadrao: string | null; alterado: boolean };
+export type ConteudoSlot = { tag: string; title: string; text: string; href: string; imagemCaminho: string | null; imagemPadrao: string | null; alterado: boolean; cores: { tag: Cor; title: Cor; text: Cor } };
 
 export function conteudoDoSlot(def: DefSlot, linha: LinhaSlot | null | undefined): ConteudoSlot {
-  if (!linha) return { ...def.padrao, imagemCaminho: null, imagemPadrao: def.padrao.image, alterado: false };
+  const cp = corPadrao(def.slot);
+  if (!linha) return { ...def.padrao, imagemCaminho: null, imagemPadrao: def.padrao.image, alterado: false, cores: { tag: cp, title: cp, text: cp } };
+  const cor = (v?: string | null): Cor => (ehCor(v) ? v : cp);
   return {
     tag: linha.tag ?? def.padrao.tag,
     title: linha.title ?? def.padrao.title,
@@ -69,6 +83,7 @@ export function conteudoDoSlot(def: DefSlot, linha: LinhaSlot | null | undefined
     imagemCaminho: linha.image_path,
     imagemPadrao: def.padrao.image,
     alterado: true,
+    cores: { tag: cor(linha.tag_color), title: cor(linha.title_color), text: cor(linha.text_color) },
   };
 }
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { urlImagem } from "@/lib/blog";
-import { conteudoDoSlot, type DefSlot, type LinhaSlot } from "@/lib/home";
+import { COR_HEX, conteudoDoSlot, ehCor, type DefSlot, type LinhaSlot } from "@/lib/home";
 
 /** Título com quebras de linha ("\n" vira <br />). */
 function Linhas({ texto }: { texto: string }) {
@@ -31,6 +31,9 @@ function estiloImagem(c: ReturnType<typeof conteudoDoSlot>): CSSProperties | und
  */
 export function CartaoHome({ def, linha, semLigacao }: { def: DefSlot; linha?: LinhaSlot | null; semLigacao?: boolean }) {
   const c = conteudoDoSlot(def, linha);
+  // Só se aplica cor própria quando o editor guardou uma; senão vale a cor original do espaço (CSS).
+  const cor = (v?: string | null, k?: "tag" | "title" | "text"): CSSProperties | undefined => (ehCor(v) && k ? { color: COR_HEX[c.cores[k]] } : undefined);
+  const eTag = cor(linha?.tag_color, "tag"), eTitulo = cor(linha?.title_color, "title"), eTexto = cor(linha?.text_color, "text");
   const aria = "Ler o artigo: " + c.title.replace(/\n/g, " ");
   const ligacao = semLigacao ? null : <Link className="card-link" href={c.href} aria-label={aria}></Link>;
   const imagemInline = def.slot.startsWith("cartao") ? undefined : estiloImagem(c);
@@ -39,7 +42,7 @@ export function CartaoHome({ def, linha, semLigacao }: { def: DefSlot; linha?: L
     return (
       <figure>
         <div style={estiloImagem(c)}></div>
-        <h3><Linhas texto={c.title} /></h3>
+        <h3 style={eTitulo}><Linhas texto={c.title} /></h3>
         {ligacao}
       </figure>
     );
@@ -48,9 +51,9 @@ export function CartaoHome({ def, linha, semLigacao }: { def: DefSlot; linha?: L
     return (
       <article className={"card small " + (def.slot === "cartao-1" ? "s1" : def.slot === "cartao-2" ? "s2" : "s3")}>
         <div className="txt">
-          <span className="tag">{c.tag}</span>
-          <h2><Linhas texto={c.title} /></h2>
-          <p><Linhas texto={c.text} /></p>
+          <span className="tag" style={eTag}>{c.tag}</span>
+          <h2 style={eTitulo}><Linhas texto={c.title} /></h2>
+          <p style={eTexto}><Linhas texto={c.text} /></p>
           <span className="more">Ler mais</span>
         </div>
         <div className="pic" style={estiloImagem(c)}></div>
@@ -61,9 +64,9 @@ export function CartaoHome({ def, linha, semLigacao }: { def: DefSlot; linha?: L
   const classe = def.slot === "destaque-1" ? "card c1" : def.slot === "destaque-2" ? "card c2" : def.slot === "faixa-esquerda" ? "card kids" : "card big";
   return (
     <article className={classe} style={imagemInline}>
-      <span className="tag">{c.tag}</span>
-      <h2><Linhas texto={c.title} /></h2>
-      <p><Linhas texto={c.text} /></p>
+      <span className="tag" style={eTag}>{c.tag}</span>
+      <h2 style={eTitulo}><Linhas texto={c.title} /></h2>
+      <p style={eTexto}><Linhas texto={c.text} /></p>
       <span className="more">Ler mais</span>
       {ligacao}
     </article>

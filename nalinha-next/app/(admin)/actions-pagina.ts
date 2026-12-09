@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { exigirEditor } from "@/lib/auth";
 import { CHAVE_CATALOGO, normalizarUrlFolha } from "@/lib/catalogo";
 import { apagarImagem, enviarImagem, lerImagem } from "@/lib/imagens";
-import { hrefValido, LIMITES, SLOT_POR_CHAVE } from "@/lib/home";
+import { ehCor, hrefValido, LIMITES, SLOT_POR_CHAVE } from "@/lib/home";
 import { parseCSV } from "@/lib/livros";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
@@ -35,6 +35,7 @@ export async function guardarEspaco(_anterior: Estado, f: FormData): Promise<Est
   const title = limpar(f.get("title"));
   const text = def.campos.includes("text") ? limpar(f.get("text")) : "";
   const href = limpar(f.get("href"));
+  const cor = (n: string) => { const v = String(f.get(n) ?? ""); return ehCor(v) ? v : null; };
 
   if (!title) return { erro: "O título não pode ficar vazio." };
   if (tag.length > LIMITES.tag) return { erro: `A rubrica tem no máximo ${LIMITES.tag} carateres.` };
@@ -63,11 +64,12 @@ export async function guardarEspaco(_anterior: Estado, f: FormData): Promise<Est
   }
 
   const { error } = await supabase.from("home_slots").upsert(
-    { slot: def.slot, tag, title, text, href: href || null, image_path, updated_at: new Date().toISOString() },
+    { slot: def.slot, tag, title, text, href: href || null, image_path, tag_color: cor("tag_color"), title_color: cor("title_color"), text_color: cor("text_color"), updated_at: new Date().toISOString() },
     { onConflict: "slot" },
   );
   if (error) {
     if (novo) await apagarImagem(supabase, novo);
+    if (error.code === "42703" || error.code === "PGRST204") return { erro: "Falta preparar as cores no Supabase. Corre outra vez o SQL de supabase/home_and_settings.sql (SQL Editor → New query → Run) e tenta de novo." };
     return { erro: erroBD(error, "home_slots") };
   }
   if (image_path !== caminhoAntigo) await apagarImagem(supabase, caminhoAntigo);

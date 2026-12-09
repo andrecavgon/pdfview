@@ -587,3 +587,9 @@ footer a.foot-link,footer .foot-texts a{text-decoration:none}
 .adm-folha-q iframe{width:100%;height:420px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .adm-passos{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
 .adm-resumo{font-size:14px;color:#3d5a2a}
+.adm-com-cor{display:flex;align-items:flex-start;gap:8px}
+.adm-com-cor>input,.adm-com-cor>textarea{flex:1;min-width:0}
+.adm-cor{flex:0 0 auto;appearance:none;cursor:pointer;width:42px;height:42px;border-radius:6px;border:1px solid var(--line);background:#fcfaf3;color:#1c1912;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(40,24,12,.18)}
+.adm-cor.branco{background:#fff;color:#1c1912;box-shadow:inset 0 0 0 2px #A88B72,0 3px 8px rgba(40,24,12,.18)}
+.adm-cor:not(.branco){background:#1c1912;color:#fff}
+.adm-cor:focus-visible{outline:2px solid var(--ink);outline-offset:2px}

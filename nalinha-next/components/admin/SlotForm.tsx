@@ -4,10 +4,32 @@ import Link from "next/link";
 import { startTransition, useActionState, useEffect, useRef, useState } from "react";
 import { guardarEspaco, reporEspaco } from "@/app/(admin)/actions-pagina";
 import { urlImagem, IMAGEM_MAX_BYTES, IMAGEM_TIPOS } from "@/lib/blog";
-import { conteudoDoSlot, LIMITES, type DefSlot, type LinhaSlot } from "@/lib/home";
+import { COR_HEX, conteudoDoSlot, LIMITES, type Cor, type DefSlot, type LinhaSlot } from "@/lib/home";
 import { CartaoHome } from "@/components/CartaoHome";
 
 const SECCAO: Record<string, string> = { destaque: "grid hero", cartao: "grid row2", faixa: "grid row3" };
+
+/** Ícone “A” que alterna a cor do texto entre preto e branco. */
+function BotaoCor({ nome, valor, onMudar, rotulo }: { nome: string; valor: Cor; onMudar: (c: Cor) => void; rotulo: string }) {
+  const branco = valor === "branco";
+  return (
+    <>
+      <input type="hidden" name={nome} value={valor} />
+      <button
+        type="button"
+        className={"adm-cor" + (branco ? " branco" : "")}
+        aria-pressed={branco}
+        aria-label={`${rotulo}: ${branco ? "branco" : "preto"}. Carregar para mudar para ${branco ? "preto" : "branco"}.`}
+        title={branco ? "Texto branco (carregar para preto)" : "Texto preto (carregar para branco)"}
+        onClick={() => onMudar(branco ? "preto" : "branco")}
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M5 19 12 4l7 15M8 14h8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+    </>
+  );
+}
 
 export function SlotForm({ def, linha }: { def: DefSlot; linha: LinhaSlot | null }) {
   const inicial = conteudoDoSlot(def, linha);
@@ -17,6 +39,9 @@ export function SlotForm({ def, linha }: { def: DefSlot; linha: LinhaSlot | null
   const [title, setTitle] = useState(inicial.title);
   const [text, setText] = useState(inicial.text);
   const [href, setHref] = useState(inicial.href);
+  const [cTag, setCTag] = useState<Cor>(inicial.cores.tag);
+  const [cTitulo, setCTitulo] = useState<Cor>(inicial.cores.title);
+  const [cTexto, setCTexto] = useState<Cor>(inicial.cores.text);
   const entrada = useRef<HTMLInputElement>(null);
   const [novaUrl, setNovaUrl] = useState<string | null>(null);
   const [removida, setRemovida] = useState(false);
@@ -61,7 +86,7 @@ export function SlotForm({ def, linha }: { def: DefSlot; linha: LinhaSlot | null
 
   // Pré-visualização: as mesmas classes e a mesma estrutura do site, por isso o tamanho é o real.
   const previaLinha: LinhaSlot = {
-    slot: def.slot, tag, title, text, href, image_path: removida ? null : (novaUrl ? null : inicial.imagemCaminho),
+    slot: def.slot, tag, title, text, href, tag_color: cTag, title_color: cTitulo, text_color: cTexto, image_path: removida ? null : (novaUrl ? null : inicial.imagemCaminho),
   };
   const grupo = def.slot.split("-")[0];
   const miolo = <CartaoHome def={def} linha={previaLinha} semLigacao />;
@@ -76,16 +101,25 @@ export function SlotForm({ def, linha }: { def: DefSlot; linha: LinhaSlot | null
         {tem("tag") && (
           <>
             <label htmlFor="tag">Rubrica</label>
-            <input id="tag" name="tag" type="text" value={tag} onChange={(e) => setTag(e.target.value)} maxLength={LIMITES.tag} />
+            <div className="adm-com-cor">
+              <input id="tag" name="tag" type="text" value={tag} onChange={(e) => setTag(e.target.value)} maxLength={LIMITES.tag} />
+              <BotaoCor nome="tag_color" valor={cTag} onMudar={setCTag} rotulo="Cor da rubrica" />
+            </div>
           </>
         )}
         <label htmlFor="title">Título</label>
-        <textarea id="title" name="title" rows={3} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={LIMITES.title} required />
+        <div className="adm-com-cor">
+          <textarea id="title" name="title" rows={3} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={LIMITES.title} required />
+          <BotaoCor nome="title_color" valor={cTitulo} onMudar={setCTitulo} rotulo="Cor do título" />
+        </div>
         <p className="adm-dica">Cada linha fica como a escreveres (até 4 linhas, {LIMITES.title} carateres).</p>
         {tem("text") && (
           <>
             <label htmlFor="text">Texto</label>
-            <textarea id="text" name="text" rows={3} value={text} onChange={(e) => setText(e.target.value)} maxLength={LIMITES.text} />
+            <div className="adm-com-cor">
+              <textarea id="text" name="text" rows={3} value={text} onChange={(e) => setText(e.target.value)} maxLength={LIMITES.text} />
+              <BotaoCor nome="text_color" valor={cTexto} onMudar={setCTexto} rotulo="Cor do texto" />
+            </div>
           </>
         )}
         {tem("image") && (

@@ -1,4 +1,4 @@
-import { COLUNAS_SLOT, type LinhaSlot } from "./home";
+import { COLUNAS_SLOT, COLUNAS_SLOT_BASE, type LinhaSlot } from "./home";
 import { supabaseConfigurado } from "./supabase/config";
 import { criarClientePublico } from "./supabase/publico";
 
@@ -6,7 +6,10 @@ import { criarClientePublico } from "./supabase/publico";
 export async function lerSlotsPublicos(): Promise<Record<string, LinhaSlot>> {
   if (!supabaseConfigurado()) return {};
   try {
-    const { data, error } = await criarClientePublico().from("home_slots").select(COLUNAS_SLOT);
+    const cliente = criarClientePublico();
+    let { data, error } = await cliente.from("home_slots").select(COLUNAS_SLOT);
+    // Sem as colunas de cor (SQL ainda não corrido), lê só o resto.
+    if (error) ({ data, error } = await cliente.from("home_slots").select(COLUNAS_SLOT_BASE));
     if (error || !data) return {};
     return Object.fromEntries((data as unknown as LinhaSlot[]).map((l) => [l.slot, l]));
   } catch {
