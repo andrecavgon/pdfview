@@ -29,13 +29,16 @@ function estiloImagem(c: ReturnType<typeof conteudoDoSlot>): CSSProperties | und
  * Um espaço da página inicial. Usa as mesmas classes de sempre, por isso o tamanho e a posição não mudam;
  * só o conteúdo (rubrica, título, texto, imagem e ligação) vem do editor.
  */
-export function CartaoHome({ def, linha, semLigacao }: { def: DefSlot; linha?: LinhaSlot | null; semLigacao?: boolean }) {
+export function CartaoHome({ def, linha, semLigacao, editar }: { def: DefSlot; linha?: LinhaSlot | null; semLigacao?: boolean; editar?: boolean }) {
   const c = conteudoDoSlot(def, linha);
   // Só se aplica cor própria quando o editor guardou uma; senão vale a cor original do espaço (CSS).
   const cor = (v?: string | null, k?: "tag" | "title" | "text"): CSSProperties | undefined => (ehCor(v) && k ? { color: COR_HEX[c.cores[k]] } : undefined);
   const eTag = cor(linha?.tag_color, "tag"), eTitulo = cor(linha?.title_color, "title"), eTexto = cor(linha?.text_color, "text");
   const aria = "Ler o artigo: " + c.title.replace(/\n/g, " ");
-  const ligacao = semLigacao ? null : <Link className="card-link" href={c.href} aria-label={aria}></Link>;
+  // No modo de edição (pré-visualização do editor) o clique abre o editor deste espaço, na janela principal.
+  const ligacao = editar
+    ? <a className="card-link vista-editar" href={`/dashboard/pagina-inicial/${def.slot}/`} target="_top" aria-label={"Editar: " + c.title.replace(/\n/g, " ")}><span>Editar</span></a>
+    : semLigacao ? null : <Link className="card-link" href={c.href} aria-label={aria}></Link>;
   const imagemInline = def.slot.startsWith("cartao") ? undefined : estiloImagem(c);
 
   if (def.slot.startsWith("emais")) {
