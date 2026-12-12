@@ -10,8 +10,8 @@ export function Footer() {
         </div>
         <div className="foot-links" role="navigation" aria-label="Rodapé">
           <div className="foot-texts">
-            <Link href="/secao/sobre-nos-contactos/" className="foot-link">Contactos</Link>
-            <Link href="/secao/local-parcerias-e-parceiros/" className="foot-link">Parceiros</Link>
+            <Link href="/secao/sobre-nos-contactos/" className="foot-link"><span className="lbl">Contactos</span></Link>
+            <Link href="/secao/local-parcerias-e-parceiros/" className="foot-link"><span className="lbl">Parceiros</span></Link>
             <MailingList />
           </div>
           <div className="redes" role="group" aria-label="Redes">

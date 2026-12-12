@@ -6,7 +6,7 @@ export function MailingList() {
   const [enviado, setEnviado] = useState(false);
   return (
     <>
-      <button type="button" onClick={() => { setEnviado(false); ref.current?.showModal(); }}>Mailing List</button>
+      <button type="button" onClick={() => { setEnviado(false); ref.current?.showModal(); }}><span className="lbl">Mailing List</span></button>
       <dialog
         ref={ref}
         className="livro-dlg ml-dlg"
